@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login · Interview Prep Hub</title>
+<style>
+:root{--bg:#f7fafc;--card:#ffffff;--text:#10233f;--muted:#607089;--line:#dbe8f5;--accent:#2f6fed;--shadow:0 10px 30px rgba(25,118,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:14px}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.switch{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+.switch a{color:var(--accent);cursor:pointer;font-weight:600}
+.msg{font-size:13px;margin:0 0 14px;min-height:18px;color:#c62828}
+</style>
+</head>
+<body>
+<form class="card" id="authForm" novalidate>
+  <h1 id="heading">Sign in</h1>
+  <p class="sub" id="subheading">Log in to continue to Interview Prep Hub.</p>
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="50">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="100">
+  <p class="msg" id="msg" role="alert"></p>
+  <button type="submit" id="submitBtn">Sign in</button>
+  <p class="switch"><span id="switchText">No account yet?</span> <a id="switchLink">Create one</a></p>
+</form>
+<script>
+(function(){
+  var mode = "login";
+  var form = document.getElementById("authForm");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("submitBtn");
+  var pw = document.getElementById("password");
+
+  document.getElementById("switchLink").addEventListener("click", function(){
+    mode = mode === "login" ? "register" : "login";
+    var reg = mode === "register";
+    document.getElementById("heading").textContent = reg ? "Create account" : "Sign in";
+    document.getElementById("subheading").textContent = reg
+      ? "Username 3+ characters, password 6+ characters."
+      : "Log in to continue to Interview Prep Hub.";
+    btn.textContent = reg ? "Create account" : "Sign in";
+    document.getElementById("switchText").textContent = reg ? "Already have an account?" : "No account yet?";
+    this.textContent = reg ? "Sign in" : "Create one";
+    pw.autocomplete = reg ? "new-password" : "current-password";
+    msg.textContent = "";
+  });
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    msg.textContent = "";
+    var username = document.getElementById("username").value.trim();
+    var password = pw.value;
+    if (username.length < 3 || password.length < 6) {
+      msg.textContent = "Username needs 3+ characters and password 6+ characters.";
+      return;
+    }
+    btn.disabled = true;
+    try {
+      var res = await fetch("/api/auth/" + mode, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: username, password: password })
+      });
+      if (res.ok) {
+        // The server set the HttpOnly auth cookie; just go to the app.
+        window.location.href = "/";
+        return;
+      }
+      var data = await res.json().catch(function(){ return {}; });
+      msg.textContent = data.error || (res.status === 400 ? "Please check your input." : "Something went wrong.");
+    } catch (err) {
+      msg.textContent = "Could not reach the server.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
