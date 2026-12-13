@@ -1,5 +1,6 @@
 package com.big4.dsatracker.security;
 
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -29,6 +30,10 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // Streaming responses (the AI chat window) finish on an ASYNC dispatch that the
+                        // JWT filter does not run on again. The original request was already
+                        // authenticated, so let those internal dispatches through.
+                        .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR).permitAll()
                         .requestMatchers("/login", "/api/auth/login", "/api/auth/register",
                                 "/api/auth/logout", "/img/**", "/error").permitAll()
                         .anyRequest().authenticated())
