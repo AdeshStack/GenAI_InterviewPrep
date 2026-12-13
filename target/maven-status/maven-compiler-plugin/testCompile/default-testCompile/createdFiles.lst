@@ -1,3 +1,5 @@
+com\big4\dsatracker\ai\AiChatControllerTest.class
 com\big4\dsatracker\controller\TrackerProgressControllerTest.class
 com\big4\dsatracker\controller\AuthControllerTest.class
+com\big4\dsatracker\ai\InterviewChatServiceTest.class
 com\big4\dsatracker\controller\MiscQuestionControllerTest.class
