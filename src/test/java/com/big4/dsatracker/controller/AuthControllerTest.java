@@ -146,6 +146,21 @@ class AuthControllerTest {
     }
 
     @Test
+    void practicePage_requiresLogin_andRenders() throws Exception {
+        mockMvc.perform(get("/practice"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+        mockMvc.perform(get("/api/practice/sessions"))
+                .andExpect(status().isUnauthorized());
+
+        String token = loginAndGetToken();
+        mockMvc.perform(get("/practice").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("id=\"viewSetup\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("/api/practice/sessions")));
+    }
+
+    @Test
     void systemDesignPage_requiresLogin_andRendersWithTabAndChatWindow() throws Exception {
         mockMvc.perform(get("/system-design"))
                 .andExpect(status().is3xxRedirection())

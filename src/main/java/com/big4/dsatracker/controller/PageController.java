@@ -48,6 +48,11 @@ public class PageController {
         return "systemdesign";
     }
 
+    @GetMapping("/practice")
+    public String practice() {
+        return "practice";
+    }
+
     @GetMapping("/misc")
     public String misc() {
         return "misc";

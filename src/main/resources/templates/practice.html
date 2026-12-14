@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Practice</title>
+<style>
+:root{--bg:#f4f8ff;--card:#fff;--text:#10233f;--muted:#607089;--line:#dbe8f5;--blue:#2f6fed;--blue-d:#1d4fd1;--blue-s:#eaf1ff;
+--green:#16a34a;--green-s:#e8f7ee;--red:#dc2626;--red-s:#fdecec;--amber:#d97706;--amber-s:#fff5e6;--shadow:0 10px 30px rgba(25,118,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+.gtabs{position:sticky;top:0;z-index:999;display:flex;gap:2px;background:#0f1420;padding:6px 10px;overflow-x:auto;white-space:nowrap}
+.gtabs a{color:#aab4c5;text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:8px;flex:0 0 auto}
+.gtabs a:hover{background:#1c2333;color:#fff}
+.gtabs a.active{background:#2f6fed;color:#fff}
+.wrap{max-width:1050px;margin:auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 24px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+select,input[type=text],input[type=date],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter,"Segoe UI",Arial,sans-serif;color:var(--text);background:#fff}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,237,.15)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border:0;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;
+background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.btn.small{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.btn.wide{width:100%;margin-top:20px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:10px}
+.muted{color:var(--muted);font-size:13px}
+.hist-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;background:#fff}
+.hist-item:hover{border-color:var(--blue);background:var(--blue-s)}
+.hist-item .t{flex:1;min-width:0}.hist-item .t b{display:block;font-size:14px}.hist-item .t span{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--blue-s);color:var(--blue-d)}
+.gradeBadge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.g-A,.g-B{background:var(--green-s);color:var(--green)}.g-C{background:var(--amber-s);color:var(--amber)}.g-D,.g-F{background:var(--red-s);color:var(--red)}.g-none{background:#eef2f7;color:var(--muted);font-size:11px}
+.progress{height:8px;background:#e3ecf9;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.dot{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.dot.cur{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 2px rgba(47,111,237,.25)}
+.dot.ok{background:var(--green-s);border-color:#b7e4c7;color:var(--green)}
+.dot.bad{background:var(--red-s);border-color:#f5c2c2;color:var(--red)}
+.dot.skip{background:#f1f4f8;color:#9aa6b8}
+.qtitle{font-size:20px;line-height:1.4;margin:10px 0 18px}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.mic{display:flex;align-items:center;gap:10px;margin:10px 0 0}
+.micBtn{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--blue-s);color:var(--blue)}
+.micBtn.on{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}100%{box-shadow:0 0 0 14px rgba(220,38,38,0)}}
+.interim{color:var(--muted);font-style:italic;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result{margin-top:18px;border-radius:14px;padding:18px;border:1px solid var(--line);background:#fbfdff}
+.result.ok{border-color:#b7e4c7;background:#f6fcf8}.result.bad{border-color:#f5c2c2;background:#fff8f8}
+.rhead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.score{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;flex:0 0 auto}
+.score.ok{background:var(--green-s);color:var(--green)}.score.bad{background:var(--red-s);color:var(--red)}
+.rhead b{font-size:16px;display:block}
+.result h4{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.result ul{margin:0;padding-left:20px}.result li{margin:3px 0}
+.pre{white-space:pre-wrap;line-height:1.55}
+.spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;background:#fff}
+.item.ok{border-left:5px solid var(--green)}.item.bad{border-left:5px solid var(--red)}.item.skip{border-left:5px solid #b8c2d1}
+.ihead{display:flex;align-items:flex-start;gap:12px}
+.ihead .t{flex:1}.ihead .t b{font-size:15px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--green-s);color:var(--green)}.pill.bad{background:var(--red-s);color:var(--red)}.pill.skip{background:#eef2f7;color:var(--muted)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:4px 10px;border-radius:999px;background:var(--red-s);color:var(--red);font-size:12px;font-weight:600}
+.misc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:10px}
+.hidden{display:none!important}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media print{.gtabs,.noprint,.aic-launcher,.aic-panel{display:none!important}body{background:#fff}.card,.item,.stat{box-shadow:none}details{display:block}details>*{display:block}}
+</style>
+<link rel="stylesheet" href="/ai-chat/ai-chat.css">
+</head>
+<body>
+<nav class="gtabs" id="globalTabs">
+<a href="/" data-path="/">Home</a>
+<a href="/dsa" data-path="/dsa">DSA</a>
+<a href="/dbms" data-path="/dbms">DBMS</a>
+<a href="/azure" data-path="/azure">Azure</a>
+<a href="/java" data-path="/java">Java</a>
+<a href="/docker" data-path="/docker">Docker / CI-CD</a>
+<a href="/system-design" data-path="/system-design">System Design</a>
+<a href="/practice" data-path="/practice">Interview Practice</a>
+<a href="/misc" data-path="/misc">Misc</a>
+<a href="/login" id="logoutLink" style="margin-left:auto" onclick="event.preventDefault();fetch('/api/auth/logout',{method:'POST'}).finally(function(){location.href='/login'})">Logout</a>
+<script>(function(){var f=window.fetch;window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===401)location.href="/login";return r})}})();</script>
+</nav>
+<script>
+(function(){
+  var here = window.location.pathname.replace(/\/$/, "") || "/";
+  document.querySelectorAll("#globalTabs a").forEach(function(a){
+    var p = a.getAttribute("data-path");
+    if (p === here || (p !== "/" && here.indexOf(p) === 0)) a.classList.add("active");
+  });
+})();
+</script>
+
+<div class="wrap">
+  <h1>🎯 Interview Practice</h1>
+  <p class="sub">Pick a topic and difficulty, answer by typing or speaking, and get AI feedback graded against your own study notes.</p>
+
+  <!-- ============ SETUP ============ -->
+  <section id="viewSetup" class="grid2">
+    <div class="card">
+      <h2 style="margin:0;font-size:18px">New practice test</h2>
+      <label class="f" for="topic">Topic</label>
+      <select id="topic"></select>
+      <label class="f">Difficulty</label>
+      <div class="seg" id="difficulty">
+        <button type="button" data-d="LOW">Low</button>
+        <button type="button" data-d="MEDIUM" class="on">Medium</button>
+        <button type="button" data-d="HIGH">High</button>
+      </div>
+      <div class="row">
+        <div><label class="f" for="name">Your name</label><input id="name" type="text" maxlength="60"></div>
+        <div><label class="f" for="date">Date</label><input id="date" type="date"></div>
+      </div>
+      <label class="f" for="count">Number of questions</label>
+      <select id="count"><option>5</option><option selected>10</option><option>15</option></select>
+      <button class="btn wide" id="startBtn" type="button">Start test</button>
+      <div class="err" id="setupErr" role="alert"></div>
+      <p class="muted" style="margin:6px 0 0">An answer scoring <b>80</b>% or more (the pass mark) counts as correct. You'll get different questions each time until you've seen them all.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:18px">Your past tests</h2>
+      <div id="history"><p class="muted">Loading…</p></div>
+    </div>
+  </section>
+
+  <!-- ============ TEST ============ -->
+  <section id="viewTest" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><span class="badge" id="tTopic"></span> <span class="muted" id="tMeta"></span></div>
+        <button class="btn ghost small noprint" id="finishEarlyBtn" type="button">Finish test now</button>
+      </div>
+      <div class="progress"><div id="tBar"></div></div>
+      <div class="dots" id="tDots"></div>
+      <div class="muted" id="tCounter"></div>
+      <div id="tCategory" style="margin-top:8px"></div>
+      <div class="qtitle" id="tQuestion"></div>
+
+      <div id="answerArea">
+        <textarea id="answer" maxlength="4000" placeholder="Type your answer, or press the mic and speak. You can edit the transcript before submitting."></textarea>
+        <div class="mic" id="micRow">
+          <button class="micBtn" id="micBtn" type="button" aria-label="Answer by voice" title="Answer by voice">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+          </button>
+          <span class="muted" id="micStatus">Answer by voice</span>
+          <span class="interim" id="interim"></span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="submitBtn" type="button">Submit answer</button>
+          <button class="btn ghost" id="skipBtn" type="button">Skip</button>
+        </div>
+        <div class="err" id="testErr" role="alert"></div>
+      </div>
+
+      <div id="resultArea"></div>
+      <div class="actions hidden" id="nextRow">
+        <button class="btn" id="nextBtn" type="button">Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section id="viewReport" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <h2 style="margin:0;font-size:22px">Test report</h2>
+          <p class="muted" id="rMeta" style="margin:4px 0 0"></p>
+        </div>
+        <div class="actions noprint" style="margin:0">
+          <button class="btn ghost small" id="printBtn" type="button">Print / Save PDF</button>
+          <button class="btn small" id="newTestBtn" type="button">New test</button>
+        </div>
+      </div>
+      <div class="stats" id="rStats"></div>
+      <div id="rWeak"></div>
+      <div class="noprint" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn small" id="saveMiscBtn" type="button">Save selected to Misc</button>
+        <span class="muted" id="saveMiscMsg"></span>
+      </div>
+      <div id="rItems"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const DIFF_LABEL = { LOW: "Low", MEDIUM: "Medium", HIGH: "High" };
+  let session = null;        // current SessionView from the API
+  let current = 1;           // current question position (test view)
+
+  // ---------- small DOM helpers (all text goes through textContent: no HTML injection) ----------
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function show(view) {
+    ["viewSetup", "viewTest", "viewReport"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+    window.scrollTo({ top: 0 });
+  }
+  async function api(method, url, body) {
+    const res = await fetch(url, {
+      method, headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!res.ok) {
+      let msg = "Something went wrong (" + res.status + ").";
+      try { const j = await res.json(); if (j.error && res.status === 503) msg = j.error; else if (j.message) msg = j.message; } catch (e) {}
+      if (res.status === 503) msg = "The AI service is unavailable right now. Your answer is kept, please try again.";
+      throw new Error(msg);
+    }
+    return res.status === 204 ? null : res.json();
+  }
+  const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+  // ---------- setup ----------
+  async function initSetup() {
+    $("date").value = new Date().toLocaleDateString("en-CA");   // yyyy-mm-dd in local time
+    try {
+      const me = await api("GET", "/api/auth/me");
+      if (!$("name").value) $("name").value = me.username;
+    } catch (e) {}
+    try {
+      const banks = await api("GET", "/api/questions");
+      $("topic").innerHTML = "";
+      banks.forEach(b => {
+        const o = el("option", null, b.label + " (" + b.count + " questions)");
+        o.value = b.tracker;
+        $("topic").appendChild(o);
+      });
+      const saved = localStorage.getItem("practice.topic");
+      if (saved && banks.some(b => b.tracker === saved)) $("topic").value = saved;
+    } catch (e) { $("setupErr").textContent = e.message; }
+    loadHistory();
+  }
+
+  $("difficulty").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("difficulty").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  });
+
+  $("startBtn").addEventListener("click", async () => {
+    $("setupErr").textContent = "";
+    const name = $("name").value.trim();
+    if (!name) { $("setupErr").textContent = "Please enter your name."; return; }
+    $("startBtn").disabled = true;
+    try {
+      localStorage.setItem("practice.topic", $("topic").value);
+      session = await api("POST", "/api/practice/sessions", {
+        tracker: $("topic").value,
+        difficulty: $("difficulty").querySelector(".on").dataset.d,
+        candidateName: name,
+        practiceDate: $("date").value || null,
+        count: Number($("count").value)
+      });
+      location.hash = "session=" + session.id;
+      startTest();
+    } catch (e) { $("setupErr").textContent = e.message; }
+    finally { $("startBtn").disabled = false; }
+  });
+
+  async function loadHistory() {
+    const box = $("history");
+    try {
+      const list = await api("GET", "/api/practice/sessions");
+      box.innerHTML = "";
+      if (!list.length) { box.appendChild(el("p", "muted", "No tests yet. Your results will appear here.")); return; }
+      list.forEach(h => {
+        const row = el("div", "hist-item");
+        const g = el("div", "gradeBadge " + (h.completed ? "g-" + h.grade : "g-none"), h.completed ? h.grade : "…");
+        const t = el("div", "t");
+        t.appendChild(el("b", null, h.topicLabel + " · " + DIFF_LABEL[h.difficulty]));
+        t.appendChild(el("span", null, fmtDate(h.practiceDate) + " · " + h.candidateName + " · " +
+          (h.completed ? h.percent + "% correct" : "in progress (" + h.total + " questions)")));
+        row.append(g, t);
+        row.addEventListener("click", () => { location.hash = "session=" + h.id; openSession(h.id); });
+        box.appendChild(row);
+      });
+    } catch (e) { box.innerHTML = ""; box.appendChild(el("p", "err", e.message)); }
+  }
+
+  // ---------- test ----------
+  function item(pos) { return session.items.find(i => i.position === pos); }
+
+  function startTest() {
+    const firstOpen = session.items.find(i => !i.answered);
+    current = firstOpen ? firstOpen.position : 1;
+    $("tTopic").textContent = session.topicLabel;
+    $("tMeta").textContent = DIFF_LABEL[session.difficulty] + " · " + session.candidateName + " · " + fmtDate(session.practiceDate);
+    show("viewTest");
+    renderQuestion();
+  }
+
+  function renderDots() {
+    const box = $("tDots"); box.innerHTML = "";
+    session.items.forEach(i => {
+      const d = el("button", "dot", String(i.position));
+      d.type = "button";
+      if (i.answered) d.classList.add(i.skipped ? "skip" : (i.correct ? "ok" : "bad"));
+      if (i.position === current) d.classList.add("cur");
+      d.title = "Question " + i.position;
+      d.addEventListener("click", () => { stopMic(); current = i.position; renderQuestion(); });
+      box.appendChild(d);
+    });
+    const done = session.items.filter(i => i.answered).length;
+    $("tBar").style.width = Math.round(done * 100 / session.items.length) + "%";
+  }
+
+  function renderQuestion() {
+    const it = item(current);
+    renderDots();
+    $("tCounter").textContent = "Question " + current + " of " + session.items.length;
+    $("tCategory").innerHTML = "";
+    if (it.category) $("tCategory").appendChild(el("span", "badge", it.category));
+    $("tQuestion").textContent = it.title;
+    $("testErr").textContent = "";
+    $("resultArea").innerHTML = "";
+    $("interim").textContent = "";
+
+    $("answerArea").classList.toggle("hidden", it.answered);
+    $("nextRow").classList.toggle("hidden", !it.answered);
+    if (it.answered) $("resultArea").appendChild(resultPanel(it, true));
+    else { $("answer").value = ""; $("answer").focus(); }
+    updateNextButton();
+  }
+
+  function updateNextButton() {
+    const next = session.items.find(i => !i.answered && i.position !== current) || null;
+    const allDone = session.items.every(i => i.answered);
+    $("nextBtn").textContent = allDone ? "Finish test & see report" : "Next question";
+    $("nextBtn").onclick = () => {
+      if (allDone) return finishTest();
+      const after = session.items.find(i => !i.answered && i.position > current) || next;
+      current = after.position;
+      renderQuestion();
+    };
+  }
+
+  async function submit(skip) {
+    stopMic();
+    const text = skip ? "" : $("answer").value.trim();
+    if (!skip && !text) { $("testErr").textContent = "Write or speak an answer first, or press Skip."; return; }
+    $("testErr").textContent = "";
+    const btn = skip ? $("skipBtn") : $("submitBtn");
+    const label = btn.textContent;
+    $("submitBtn").disabled = $("skipBtn").disabled = true;
+    if (!skip) btn.innerHTML = '<span class="spinner"></span> Grading your answer…';
+    try {
+      const updated = await api("POST", "/api/practice/sessions/" + session.id + "/answers/" + current, { answer: text });
+      session.items = session.items.map(i => i.position === updated.position ? updated : i);
+      renderQuestion();
+    } catch (e) { $("testErr").textContent = e.message; }
+    finally { btn.textContent = label; $("submitBtn").disabled = $("skipBtn").disabled = false; }
+  }
+  $("submitBtn").addEventListener("click", () => submit(false));
+  $("skipBtn").addEventListener("click", () => submit(true));
+  $("finishEarlyBtn").addEventListener("click", () => {
+    const open = session.items.filter(i => !i.answered).length;
+    if (!open || confirm(open + " unanswered question(s) will be marked as skipped. Finish now?")) finishTest();
+  });
+
+  function resultPanel(it, inTest) {
+    const ok = it.correct;
+    const box = el("div", "result " + (it.skipped ? "" : ok ? "ok" : "bad"));
+    if (it.skipped) { box.appendChild(el("b", null, "Skipped")); return box; }
+    const head = el("div", "rhead");
+    head.appendChild(el("div", "score " + (ok ? "ok" : "bad"), it.score + "%"));
+    const h = el("div");
+    h.appendChild(el("b", null, (ok ? "✓ Correct" : "✗ Not quite") + (it.overridden ? " (your override)" : "")));
+    h.appendChild(el("span", "muted", it.verdict || ""));
+    head.appendChild(h);
+    box.appendChild(head);
+    if (it.feedback) box.appendChild(el("p", "pre", it.feedback));
+    addList(box, "What you got right", it.strengths);
+    addList(box, "Missing or wrong", it.missingPoints);
+    if (it.idealAnswer) {
+      const d = el("details");
+      d.open = inTest && !ok;   // during the test, open it automatically when the answer was wrong
+      d.appendChild(el("summary", null, "Ideal answer"));
+      d.appendChild(el("p", "pre", it.idealAnswer));
+      box.appendChild(d);
+    }
+    return box;
+  }
+  function addList(parent, title, items) {
+    if (!items || !items.length) return;
+    parent.appendChild(el("h4", null, title));
+    const ul = el("ul"); items.forEach(s => ul.appendChild(el("li", null, s))); parent.appendChild(ul);
+  }
+
+  async function finishTest() {
+    stopMic();
+    try {
+      session = await api("POST", "/api/practice/sessions/" + session.id + "/complete");
+      showReport();
+    } catch (e) { $("testErr").textContent = e.message; }
+  }
+
+  // ---------- report ----------
+  function showReport() {
+    const s = session.summary;
+    $("rMeta").textContent = session.candidateName + " · " + session.topicLabel + " · " + DIFF_LABEL[session.difficulty] +
+      " difficulty · " + fmtDate(session.practiceDate) + " · pass mark " + session.passScore + "%";
+    const stats = $("rStats"); stats.innerHTML = "";
+    const tiles = [
+      { value: s.percent + "%", label: "Correct" },
+      { value: s.grade, label: "Grade", grade: true },
+      { value: s.correct, label: "Correct answers" },
+      { value: s.incorrect, label: "Incorrect" },
+      { value: s.skipped, label: "Skipped" },
+      { value: s.averageScore + "%", label: "Average AI score" }
+    ];
+    tiles.forEach(tile => {
+      const c = el("div", "stat");
+      const b = el("b", null, String(tile.value));
+      if (tile.grade) { b.className = "gradeBadge g-" + s.grade; b.style.margin = "0 auto 4px"; }
+      c.append(b, el("span", null, tile.label));
+      stats.appendChild(c);
+    });
+    const weak = $("rWeak"); weak.innerHTML = "";
+    if (s.weakAreas.length) {
+      weak.appendChild(el("div", "muted", "Revise next:"));
+      const chips = el("div", "chips"); chips.style.marginTop = "6px";
+      s.weakAreas.forEach(w => chips.appendChild(el("span", "chip", w))); weak.appendChild(chips);
+    }
+    renderItems();
+    $("saveMiscMsg").textContent = "";
+    show("viewReport");
+  }
+
+  function renderItems() {
+    const box = $("rItems"); box.innerHTML = "";
+    session.items.forEach(it => {
+      const state = it.skipped ? "skip" : it.correct ? "ok" : "bad";
+      const card = el("div", "item " + state);
+      const head = el("div", "ihead");
+      const t = el("div", "t");
+      t.appendChild(el("div", "muted", "Q" + it.position + (it.category ? " · " + it.category : "")));
+      t.appendChild(el("b", null, it.title));
+      head.append(t, el("span", "pill " + state, it.skipped ? "Skipped" : (it.correct ? "✓ " : "✗ ") + it.score + "%"));
+      card.appendChild(head);
+
+      if (it.userAnswer) {
+        const d = el("details"); d.appendChild(el("summary", null, "Your answer"));
+        d.appendChild(el("p", "pre", it.userAnswer)); card.appendChild(d);
+      }
+      if (!it.skipped) card.appendChild(resultPanel(it, false));
+
+      const tools = el("div", "misc noprint");
+      if (!it.skipped) {
+        const ob = el("button", "btn ghost small", it.correct ? "Mark as incorrect" : "I was right: mark correct");
+        ob.type = "button";
+        ob.addEventListener("click", () => override(it.position, !it.correct));
+        tools.appendChild(ob);
+      }
+      if (it.savedToMisc) tools.appendChild(el("span", null, "✓ Saved to Misc"));
+      else if (!it.correct) {
+        const lab = el("label"); lab.style.cssText = "display:flex;align-items:center;gap:6px;margin-left:6px";
+        const cb = el("input"); cb.type = "checkbox"; cb.checked = true; cb.className = "miscPick"; cb.value = it.position;
+        lab.append(cb, document.createTextNode("Save to Misc for revision"));
+        tools.appendChild(lab);
+      }
+      card.appendChild(tools);
+      box.appendChild(card);
+    });
+    $("saveMiscBtn").disabled = !document.querySelector(".miscPick");
+  }
+
+  async function override(position, correct) {
+    try {
+      const updated = await api("POST", "/api/practice/sessions/" + session.id + "/answers/" + position + "/override", { correct });
+      session.items = session.items.map(i => i.position === position ? updated : i);
+      session = await api("GET", "/api/practice/sessions/" + session.id);   // refresh totals
+      showReport();
+    } catch (e) { $("saveMiscMsg").textContent = e.message; }
+  }
+
+  $("saveMiscBtn").addEventListener("click", async () => {
+    const positions = [...document.querySelectorAll(".miscPick:checked")].map(c => Number(c.value));
+    if (!positions.length) { $("saveMiscMsg").textContent = "Select at least one question."; return; }
+    $("saveMiscBtn").disabled = true;
+    try {
+      const r = await api("POST", "/api/practice/sessions/" + session.id + "/save-to-misc", { positions });
+      session = await api("GET", "/api/practice/sessions/" + session.id);
+      showReport();
+      $("saveMiscMsg").textContent = r.saved + " saved to Misc" + (r.alreadyInMisc ? ", " + r.alreadyInMisc + " already there" : "") + ".";
+    } catch (e) { $("saveMiscMsg").textContent = e.message; $("saveMiscBtn").disabled = false; }
+  });
+
+  $("printBtn").addEventListener("click", () => {
+    document.querySelectorAll("#rItems details").forEach(d => d.open = true);
+    window.print();
+  });
+  $("newTestBtn").addEventListener("click", () => {
+    history.replaceState(null, "", location.pathname);
+    session = null; show("viewSetup"); loadHistory();
+  });
+
+  // ---------- voice answers (browser Web Speech API: free, no AI quota) ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, listening = false, baseText = "";
+  if (!SR) {
+    $("micRow").innerHTML = "";
+    $("micRow").appendChild(el("span", "muted", "Voice answers need Chrome or Edge. You can type your answer."));
+  } else {
+    $("micBtn").addEventListener("click", () => listening ? stopMic() : startMic());
+  }
+  function startMic() {
+    rec = new SR();
+    rec.lang = "en-IN";
+    rec.continuous = true;
+    rec.interimResults = true;
+    baseText = $("answer").value.trim();
+    rec.onresult = e => {
+      let finalText = "", interim = "";
+      for (let i = 0; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) finalText += r[0].transcript; else interim += r[0].transcript;
+      }
+      $("answer").value = (baseText ? baseText + " " : "") + finalText.trim();
+      $("interim").textContent = interim;
+    };
+    rec.onerror = e => {
+      $("micStatus").textContent = e.error === "not-allowed" ? "Microphone permission denied" : "Voice error: " + e.error;
+    };
+    rec.onend = () => { if (listening) setMic(false); };
+    rec.start();
+    setMic(true);
+  }
+  function stopMic() {
+    if (rec && listening) { listening = false; rec.stop(); }
+    setMic(false);
+  }
+  function setMic(on) {
+    listening = on;
+    if (!SR) return;
+    $("micBtn").classList.toggle("on", on);
+    $("micStatus").textContent = on ? "Listening… press again to stop" : "Answer by voice";
+    if (!on) $("interim").textContent = "";
+  }
+
+  // ---------- open a session from the URL (#session=ID) or history ----------
+  async function openSession(id) {
+    try {
+      session = await api("GET", "/api/practice/sessions/" + id);
+      if (session.completed) showReport(); else startTest();
+    } catch (e) {
+      history.replaceState(null, "", location.pathname);
+      show("viewSetup");
+      $("setupErr").textContent = "That test could not be opened.";
+    }
+  }
+
+  initSetup();
+  const m = location.hash.match(/session=(\d+)/);
+  if (m) openSession(Number(m[1]));
+})();
+</script>
+<!-- Interview AI Coach chat window (docs/ai/05-chat-window-frontend.md) -->
+<script src="/ai-chat/ai-chat.js" defer></script>
+</body>
+</html>

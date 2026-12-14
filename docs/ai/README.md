@@ -21,6 +21,7 @@ Each note follows the same layout:
 | 06 | [Validation, errors & AI security](06-validation-errors-security.md) | Input limits, 503 handling, prompt injection, XSS | `ChatRequest`, `AiExceptionHandler` |
 | 07 | [Testing AI features](07-testing-ai-features.md) | Testing without calling the LLM | `test/.../ai/*Test.java` |
 | 08 | [Question bank API](08-question-bank-api.md) | All 425 questions moved from HTML into JSON served by `/api/questions` (Phase 1 of Interview Practice) | `questions/*.json`, `question/QuestionBankService.java` |
+| 09 | [Interview Practice: AI grading](09-interview-practice.md) | Mock tests with voice answers, AI grading against your notes (structured output + retrieval), reports, save to Misc | `practice/*`, `prompts/answer-grader.st`, `templates/practice.html` |
 
 ## Architecture at a glance
 

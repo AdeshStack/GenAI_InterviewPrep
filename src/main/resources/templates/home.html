@@ -32,6 +32,7 @@ h1{font-size:30px;margin:0 0 6px}
 <a href="/java" data-path="/java">Java</a>
 <a href="/docker" data-path="/docker">Docker / CI-CD</a>
 <a href="/system-design" data-path="/system-design">System Design</a>
+<a href="/practice" data-path="/practice">Interview Practice</a>
 <a href="/misc" data-path="/misc">Misc</a>
 <a href="/login" id="logoutLink" style="margin-left:auto" onclick="event.preventDefault();fetch('/api/auth/logout',{method:'POST'}).finally(function(){location.href='/login'})">Logout</a>
 <script>(function(){var f=window.fetch;window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===401)location.href="/login";return r})}})();</script>
@@ -82,6 +83,11 @@ h1{font-size:30px;margin:0 0 6px}
     <span class="icon">🏗️</span>
     <h2>System Design &amp; LLD</h2>
     <p>43 topics: scalability, databases, caching, messaging, microservices, design patterns and LLD case studies.</p>
+  </a>
+  <a class="tile" href="/practice">
+    <span class="icon">🎯</span>
+    <h2>Interview Practice (AI)</h2>
+    <p>Mock interview tests: answer by voice or text, get AI grading against your notes and a full report.</p>
   </a>
   <a class="tile" href="/misc">
     <span class="icon">📝</span>
