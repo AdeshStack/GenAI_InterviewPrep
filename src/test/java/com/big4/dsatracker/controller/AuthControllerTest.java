@@ -144,6 +144,20 @@ class AuthControllerTest {
     }
 
     @Test
+    void systemDesignPage_requiresLogin_andRendersWithTabAndChatWindow() throws Exception {
+        mockMvc.perform(get("/system-design"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+
+        String token = loginAndGetToken();
+        mockMvc.perform(get("/system-design").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-path=\"/system-design\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("const TRACKER = \"system-design\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("/ai-chat/ai-chat.js")));
+    }
+
+    @Test
     void loginPage_isPublic() throws Exception {
         mockMvc.perform(get("/login")).andExpect(status().isOk());
     }

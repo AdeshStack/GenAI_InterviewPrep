@@ -43,6 +43,11 @@ public class PageController {
         return "docker";
     }
 
+    @GetMapping("/system-design")
+    public String systemDesign() {
+        return "systemdesign";
+    }
+
     @GetMapping("/misc")
     public String misc() {
         return "misc";

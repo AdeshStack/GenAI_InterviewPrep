@@ -110,6 +110,7 @@ header{top:38px !important}
 <a href="/azure" data-path="/azure">Azure</a>
 <a href="/java" data-path="/java">Java</a>
 <a href="/docker" data-path="/docker">Docker / CI-CD</a>
+<a href="/system-design" data-path="/system-design">System Design</a>
 <a href="/misc" data-path="/misc">Misc</a>
 <a href="/login" id="logoutLink" style="margin-left:auto" onclick="event.preventDefault();fetch('/api/auth/logout',{method:'POST'}).finally(function(){location.href='/login'})">Logout</a>
 <script>(function(){var f=window.fetch;window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===401)location.href="/login";return r})}})();</script>
