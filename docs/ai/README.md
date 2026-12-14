@@ -22,6 +22,7 @@ Each note follows the same layout:
 | 07 | [Testing AI features](07-testing-ai-features.md) | Testing without calling the LLM | `test/.../ai/*Test.java` |
 | 08 | [Question bank API](08-question-bank-api.md) | All 425 questions moved from HTML into JSON served by `/api/questions` (Phase 1 of Interview Practice) | `questions/*.json`, `question/QuestionBankService.java` |
 | 09 | [Interview Practice: AI grading](09-interview-practice.md) | Mock tests with voice answers, AI grading against your notes (structured output + retrieval), reports, save to Misc | `practice/*`, `prompts/answer-grader.st`, `templates/practice.html` |
+| 10 | [RAG: what it is and where we use it](10-rag-in-this-app.md) | Definition, our retrieval-augmented grading (exact lookup), RAG vs fine-tuning, embeddings and vector stores, interview key points, Phase 3 plan | `PracticeService.answer`, `AnswerGrader`, `answer-grader.st` |
 
 ## Architecture at a glance
 
