@@ -20,6 +20,7 @@ Each note follows the same layout:
 | 05 | [Chat window frontend](05-chat-window-frontend.md) | Floating, draggable blue/white window on every page | `static/ai-chat/ai-chat.js`, `ai-chat.css` |
 | 06 | [Validation, errors & AI security](06-validation-errors-security.md) | Input limits, 503 handling, prompt injection, XSS | `ChatRequest`, `AiExceptionHandler` |
 | 07 | [Testing AI features](07-testing-ai-features.md) | Testing without calling the LLM | `test/.../ai/*Test.java` |
+| 08 | [Question bank API](08-question-bank-api.md) | All 425 questions moved from HTML into JSON served by `/api/questions` (Phase 1 of Interview Practice) | `questions/*.json`, `question/QuestionBankService.java` |
 
 ## Architecture at a glance
 

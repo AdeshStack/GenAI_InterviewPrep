@@ -113,6 +113,8 @@ class AuthControllerTest {
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/progress/dsa"))
                 .andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/questions/java"))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
