@@ -31,6 +31,8 @@ class PracticeServiceTest {
     private PracticeAnswerRepository answers;
     private MiscQuestionRepository misc;
     private AnswerGrader grader;
+    private QuestionGenerator generator;
+    private QuestionGenerator.GenerationRequest lastGeneration;
     private PracticeService service;
     private PracticeSession stored;
 
@@ -40,7 +42,18 @@ class PracticeServiceTest {
         answers = mock(PracticeAnswerRepository.class);
         misc = mock(MiscQuestionRepository.class);
         grader = mock(AnswerGrader.class);
-        service = new PracticeService(BANKS, sessions, answers, misc, grader, 80, new Random(42));
+        generator = mock(QuestionGenerator.class);
+        service = new PracticeService(BANKS, sessions, answers, misc, grader, generator, 80, new Random(42));
+
+        // Fake AI: one new question per reference note, in order, with its own answer key.
+        when(generator.generate(any())).thenAnswer(inv -> {
+            lastGeneration = inv.getArgument(0);
+            return lastGeneration.referenceNotes().stream().limit(lastGeneration.count())
+                    .map(q -> new QuestionGenerator.GeneratedQuestion(q.id(), "AI question about " + q.title(),
+                            q.category(), "key points for " + q.id()))
+                    .toList();
+        });
+        when(answers.findRecentTitles(any(), any(), any())).thenReturn(List.of("Old question 1", "Old question 2"));
 
         when(answers.findAskedQuestionIds(any(), any())).thenReturn(Set.of());
         when(sessions.save(any())).thenAnswer(inv -> {
@@ -137,12 +150,34 @@ class PracticeServiceTest {
     }
 
     @Test
-    void answer_sendsTheReferenceAnswerFromTheQuestionBankToTheGrader() {
+    void start_questionsAreWrittenByTheAi_fromReferenceNotes_avoidingRecentOnes() {
+        SessionView v = start("java", Difficulty.HIGH, 4);
+
+        assertThat(lastGeneration.count()).isEqualTo(4);
+        assertThat(lastGeneration.difficulty()).isEqualTo(Difficulty.HIGH);
+        assertThat(lastGeneration.referenceNotes()).hasSize(4 + PracticeService.REFERENCE_EXTRA);
+        assertThat(lastGeneration.alreadyAsked()).containsExactly("Old question 1", "Old question 2");
+        assertThat(v.items()).allMatch(ItemView::aiGenerated)
+                .allMatch(i -> i.title().startsWith("AI question about "))
+                .allMatch(i -> i.inspiredBy() != null && i.title().endsWith(i.inspiredBy()));
+    }
+
+    @Test
+    void start_whenAiIsDown_noSessionIsCreated() {
+        doThrow(new com.big4.dsatracker.ai.AiServiceException("down", null)).when(generator).generate(any());
+        assertThatThrownBy(() -> start("java", Difficulty.MEDIUM, 5))
+                .isInstanceOf(com.big4.dsatracker.ai.AiServiceException.class);
+        verify(sessions, never()).save(any());
+    }
+
+    @Test
+    void answer_gradesAgainstTheAiAnswerKeyAndTheStudyNote() {
         start("java", Difficulty.LOW, 3);
         when(grader.grade(any())).thenReturn(eval(90));
         PracticeAnswer first = stored.answerAt(1).orElseThrow();
-        String expectedReference = QuestionBankService.answerAsPlainText(
-                BANKS.question("java", first.getQuestionId()).orElseThrow());
+        var note = BANKS.question("java", first.getQuestionId()).orElseThrow();
+        String expectedReference = "Answer key:\nkey points for " + note.id() + "\n\nRelated study note (" + note.title()
+                + "):\n" + QuestionBankService.answerAsPlainText(note);
 
         service.answer("alice", 7L, 1, "  spoken answer  ");
 

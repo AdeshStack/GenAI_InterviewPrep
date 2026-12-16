@@ -35,6 +35,7 @@ public final class PracticeDtos {
     // ---------- responses ----------
 
     public record ItemView(int position, int questionId, String title, String category,
+                           boolean aiGenerated, String inspiredBy,
                            boolean answered, boolean skipped, String userAnswer,
                            Integer score, boolean correct, boolean overridden,
                            String verdict, String feedback, List<String> strengths, List<String> missingPoints,
@@ -42,6 +43,7 @@ public final class PracticeDtos {
 
         static ItemView of(PracticeAnswer a) {
             return new ItemView(a.getPosition(), a.getQuestionId(), a.getTitle(), a.getCategory(),
+                    a.isAiGenerated(), a.getInspiredBy(),
                     a.isAnswered(), a.isSkipped(), a.getUserAnswer(),
                     a.getScore(), a.isCorrect(), a.isOverridden(),
                     a.getVerdict(), a.getFeedback(),

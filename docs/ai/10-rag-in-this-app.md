@@ -2,11 +2,12 @@
 
 ## Short answer: have we used RAG?
 
-**Yes, in one place: grading answers in Interview Practice.** It's the simplest form of RAG, with **exact-lookup retrieval** instead of vector search.
+**Yes, in two places in Interview Practice: writing the questions and grading the answers.** Both use **lookup and sampling retrieval** from your question bank, not vector search.
 
 | Feature | Uses RAG? | Why |
 |---|---|---|
-| **Interview Practice grading** (`AnswerGrader`) | ✅ **Yes** | The reference answer is **retrieved** from your question bank and **added to the prompt** before Gemini **generates** the grade |
+| **Interview Practice question writing** (`QuestionGenerator`) | ✅ **Yes** | Reference notes at the right difficulty are **retrieved** from the bank, **added to the prompt** with recent questions, and Gemini **generates** new questions and answer keys grounded in them. See [12](12-ai-generated-questions.md) |
+| **Interview Practice grading** (`AnswerGrader`) | ✅ **Yes** | The question's answer key and your original note are **retrieved** and **added to the prompt** before Gemini **generates** the grade |
 | AI Coach chat window (`InterviewChatService`) | ❌ No | Gemini answers from its own training knowledge, plus a system prompt and chat memory. Nothing is retrieved from your data. |
 | Question selection / reports | ❌ No | Plain Java logic with no LLM |
 
@@ -112,6 +113,7 @@ Gemini returns a typed `AnswerEvaluation` (structured output), so the grade is *
 | Retrieval type | How it finds context | Used here? |
 |---|---|---|
 | **Exact / key lookup** | By id or key (SQL `WHERE id = ?`, a map lookup) | ✅ Grading |
+| **Filtered random sampling** | Filter by metadata (topic, level), prefer unused items, take N | ✅ Question writing |
 | **Keyword search** | Matching words (SQL `LIKE`, full-text, BM25) | ❌ |
 | **Semantic / vector search** | Text → **embedding** (vector of numbers), then find the nearest vectors (by meaning) | ❌ Phase 3 |
 | **Hybrid** | Keyword + vector, then re-rank | ❌ |
@@ -161,7 +163,7 @@ Our grader does the same three steps **by hand** (lookup, then string building, 
 | Idea | How |
 |---|---|
 | **AI Coach answers from your notes** | Embed all 425 Q&As into a `VectorStore`, then add `QuestionAnswerAdvisor` to the chat window so it cites your notes |
-| **AI-generated new questions** grounded in your notes | Retrieve related notes, then ask Gemini to write a new question and reference answer from them |
+| ~~AI-generated new questions~~ | ✅ Done (doc 12) with sampling retrieval; vectors would let it choose notes *related to your weak areas* |
 | **Semantic no-repeat** | Skip a new question if its embedding is too similar to one you were already asked |
 | **Grade DSA answers better** | Retrieve the closest pattern notes when no stored answer exists |
 

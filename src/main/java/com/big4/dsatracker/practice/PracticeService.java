@@ -8,6 +8,7 @@ import com.big4.dsatracker.question.QuestionBankService;
 import com.big4.dsatracker.repository.MiscQuestionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,26 +33,29 @@ public class PracticeService {
     private final PracticeAnswerRepository answerRepository;
     private final MiscQuestionRepository miscRepository;
     private final AnswerGrader grader;
+    private final QuestionGenerator generator;
     private final int passScore;
     private final Random random;
 
     @Autowired   // two constructors: tell Spring which one to use
     public PracticeService(QuestionBankService questionBankService, PracticeSessionRepository sessionRepository,
                            PracticeAnswerRepository answerRepository, MiscQuestionRepository miscRepository,
-                           AnswerGrader grader, @Value("${app.practice.pass-score:80}") int passScore) {
-        this(questionBankService, sessionRepository, answerRepository, miscRepository, grader, passScore,
+                           AnswerGrader grader, QuestionGenerator generator,
+                           @Value("${app.practice.pass-score:80}") int passScore) {
+        this(questionBankService, sessionRepository, answerRepository, miscRepository, grader, generator, passScore,
                 new SecureRandom());
     }
 
     // For tests: inject a seeded Random so question picking is repeatable
     PracticeService(QuestionBankService questionBankService, PracticeSessionRepository sessionRepository,
                     PracticeAnswerRepository answerRepository, MiscQuestionRepository miscRepository,
-                    AnswerGrader grader, int passScore, Random random) {
+                    AnswerGrader grader, QuestionGenerator generator, int passScore, Random random) {
         this.questionBankService = questionBankService;
         this.sessionRepository = sessionRepository;
         this.answerRepository = answerRepository;
         this.miscRepository = miscRepository;
         this.grader = grader;
+        this.generator = generator;
         this.passScore = passScore;
         this.random = random;
     }
@@ -63,19 +67,35 @@ public class PracticeService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown topic: " + request.tracker()));
         int count = request.count() == null ? DEFAULT_COUNT : request.count();
 
+        // Every question is written by the AI. Retrieval step: pick reference notes from the bank
+        // (matching the difficulty, preferring notes not used for this user before) and send them,
+        // plus the recently asked questions, to the generator.
         List<Question> candidates = candidatesFor(bank, request.difficulty());
-        Set<Integer> alreadyAsked = answerRepository.findAskedQuestionIds(username, bank.tracker());
-        List<Question> picked = pickQuestions(candidates, alreadyAsked, count, random);
+        Set<Integer> alreadyUsed = answerRepository.findAskedQuestionIds(username, bank.tracker());
+        List<Question> notes = pickQuestions(candidates, alreadyUsed, Math.min(count + REFERENCE_EXTRA, MAX_REFERENCES), random);
+        List<String> recent = answerRepository.findRecentTitles(username, bank.tracker(),
+                PageRequest.of(0, QuestionGenerator.MAX_AVOID));
 
+        List<QuestionGenerator.GeneratedQuestion> generated = generator.generate(new QuestionGenerator.GenerationRequest(
+                bank.label(), request.difficulty(), count, notes, recent));
+
+        Map<Integer, Question> byId = notes.stream().collect(Collectors.toMap(Question::id, q -> q));
         PracticeSession session = new PracticeSession(username, request.candidateName().strip(), bank.tracker(),
                 bank.label(), request.difficulty(),
                 request.practiceDate() == null ? LocalDate.now() : request.practiceDate());
-        for (int i = 0; i < picked.size(); i++) {
-            Question q = picked.get(i);
-            session.addAnswer(new PracticeAnswer(i + 1, bank.tracker(), q.id(), q.title(), q.category()));
+        for (int i = 0; i < generated.size(); i++) {
+            QuestionGenerator.GeneratedQuestion g = generated.get(i);
+            Question source = byId.get(g.sourceId());
+            String category = g.category() != null && !g.category().isBlank() ? g.category()
+                    : source == null ? null : source.category();
+            session.addAnswer(PracticeAnswer.aiQuestion(i + 1, bank.tracker(), g.sourceId(),
+                    source == null ? null : source.title(), g.question(), category, g.referenceAnswer()));
         }
         return view(sessionRepository.save(session));
     }
+
+    static final int REFERENCE_EXTRA = 5;        // a few more notes than questions, for variety
+    static final int MAX_REFERENCES = 20;
 
     // DSA problems have a level, so they follow the chosen difficulty. If the bank has no problem
     // at that exact level (e.g. no "Hard" ones yet), the closest available level is used, so
@@ -130,8 +150,11 @@ public class PracticeService {
             return ItemView.of(answer);
         }
 
+        // Retrieval for grading: the question's own answer key (AI questions) plus the user's study note
+        // it came from, so the grade is grounded in the user's material.
         Optional<Question> question = questionBankService.question(answer.getTracker(), answer.getQuestionId());
-        String reference = question.map(QuestionBankService::answerAsPlainText).orElse("");
+        String note = question.map(QuestionBankService::answerAsPlainText).orElse("");
+        String reference = referenceFor(answer, question.map(Question::title).orElse(null), note);
         boolean coding = question.map(q -> q.link() != null && q.link().contains("leetcode")).orElse(false);
 
         AnswerEvaluation evaluation = grader.grade(new AnswerGrader.GradingRequest(
@@ -139,6 +162,21 @@ public class PracticeService {
                 reference, coding, answerText.strip()));
         answer.applyEvaluation(answerText.strip(), evaluation, passScore);
         return ItemView.of(answer);
+    }
+
+    static String referenceFor(PracticeAnswer answer, String noteTitle, String note) {
+        if (!answer.isAiGenerated()) {
+            return note;                       // older tests: the question came straight from the bank
+        }
+        StringBuilder sb = new StringBuilder();
+        if (answer.getReferenceAnswer() != null && !answer.getReferenceAnswer().isBlank()) {
+            sb.append("Answer key:\n").append(answer.getReferenceAnswer().strip());
+        }
+        if (!note.isBlank()) {
+            if (!sb.isEmpty()) sb.append("\n\n");
+            sb.append("Related study note (").append(noteTitle).append("):\n").append(note);
+        }
+        return sb.toString();
     }
 
     // "I was right" / "Mark incorrect": the user has the final say over the AI's verdict.

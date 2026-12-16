@@ -135,7 +135,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 .qcard{margin-top:18px;position:relative}
 .qnum{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:600}
 .qnum b{display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--indigo));color:#fff;font-size:15px;box-shadow:0 8px 18px -8px rgba(47,111,237,.8)}
-.qtitle{font-size:23px;line-height:1.4;font-weight:700;letter-spacing:-.015em;margin:16px 0 20px}
+.qtitle{font-size:23px;line-height:1.4;font-weight:700;letter-spacing:-.015em;margin:16px 0 8px}
+.inspired{font-size:12.5px;color:var(--muted);margin-bottom:18px;min-height:4px}
+.chip.ai{background:linear-gradient(135deg,#eef2ff,#f5efff);color:#4f46e5;border:1px solid #dcd7fb}
+#tCategory{display:inline-flex;gap:6px;flex-wrap:wrap}
 .answer-box{border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:.15s}
 .answer-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,111,237,.12)}
 .answer-box textarea{border:0;box-shadow:none;min-height:170px;resize:vertical;line-height:1.6;padding:16px 18px;border-radius:16px 16px 0 0}
@@ -288,7 +291,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
     <div>
       <span class="eyebrow"><svg><use href="#i-spark"/></svg> AI-powered mock interview</span>
       <h1>Interview Practice</h1>
-      <p>Answer real interview questions by typing or speaking. Gemini grades every answer against your own study notes and builds a detailed report.</p>
+      <p>Gemini writes fresh interview questions from your study notes for every test. Answer by typing or speaking, and get each answer graded with a detailed report.</p>
     </div>
     <ol class="stepper" id="stepper" aria-label="Progress">
       <li data-step="viewSetup"><i>1</i>Setup</li>
@@ -334,7 +337,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
       <button class="btn lg" id="startBtn" type="button">Start interview <svg><use href="#i-arrow"/></svg></button>
       <div class="err" id="setupErr" role="alert"></div>
       <div class="note"><svg><use href="#i-info"/></svg>
-        <span>An answer scoring <b>80%</b> or more counts as correct. Each new test prefers questions you haven't been asked before.</span></div>
+        <span><b>Every question is written by AI</b>, inspired by your notes for the topic, and recent questions are not repeated. An answer scoring <b>80%</b> or more counts as correct.</span></div>
     </div>
 
     <div class="card">
@@ -360,6 +363,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
       <div class="qcard">
         <div class="qnum"><b id="tNum">1</b><span id="tCounter"></span><span id="tCategory"></span></div>
         <div class="qtitle" id="tQuestion"></div>
+        <div class="inspired" id="tInspired"></div>
 
         <div id="answerArea">
           <div class="answer-box">
@@ -466,7 +470,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
       let msg = "Something went wrong (" + res.status + ").";
       try { const j = await res.json(); if (j.message) msg = j.message; } catch (e) {}
       if (res.status === 503) msg = "The AI service is unavailable right now. Your answer is kept, please try again.";
-      throw new Error(msg);
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
     }
     return res.status === 204 ? null : res.json();
   }
@@ -493,7 +499,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
         tile.type = "button";
         tile.dataset.t = b.tracker;
         tile.setAttribute("role", "radio");
-        tile.append(el("span", "ti", TOPIC_ICON[b.tracker] || "📘"), el("b", null, b.label), el("small", null, b.count + " questions"));
+        tile.append(el("span", "ti", TOPIC_ICON[b.tracker] || "📘"), el("b", null, b.label), el("small", null, b.count + " notes as reference"));
         tile.addEventListener("click", () => selectTopic(b.tracker));
         $("topicTiles").appendChild(tile);
       });
@@ -527,6 +533,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
     const name = $("name").value.trim();
     if (!name) { $("setupErr").textContent = "Please enter your name."; $("name").focus(); return; }
     $("startBtn").disabled = true;
+    const startLabel = [...$("startBtn").childNodes].map(n => n.cloneNode(true));
+    $("startBtn").textContent = "";
+    $("startBtn").append(el("span", "spinner"), document.createTextNode("AI is writing your questions…"));
     try {
       localStorage.setItem("practice.topic", $("topic").value);
       session = await api("POST", "/api/practice/sessions", {
@@ -538,8 +547,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
       });
       location.hash = "session=" + session.id;
       startTest();
-    } catch (e) { $("setupErr").textContent = e.message; }
-    finally { $("startBtn").disabled = false; }
+    } catch (e) {
+      $("setupErr").textContent = e.status === 503
+        ? "The AI couldn't write your questions right now. Please try again in a moment."
+        : e.message;
+    }
+    finally { $("startBtn").disabled = false; $("startBtn").textContent = ""; $("startBtn").append(...startLabel); }
   });
 
   async function loadHistory() {
@@ -606,8 +619,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
     $("tNum").textContent = "Q" + current;
     $("tCounter").textContent = "Question " + current + " of " + session.items.length;
     $("tCategory").innerHTML = "";
+    if (it.aiGenerated) $("tCategory").appendChild(el("span", "chip ai", "✨ AI-generated"));
     if (it.category) $("tCategory").appendChild(el("span", "chip", it.category));
     $("tQuestion").textContent = it.title;
+    $("tInspired").textContent = it.inspiredBy ? "Inspired by your note: " + it.inspiredBy : "";
     $("testErr").textContent = "";
     $("resultArea").innerHTML = "";
     $("interim").textContent = "";
@@ -756,7 +771,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
       const head = el("div", "ihead");
       if (!it.skipped) head.appendChild(ring(it.score, scoreColor(it.score, session.passScore)));
       const t = el("div", "t");
-      t.appendChild(el("div", "muted", "Q" + it.position + (it.category ? " · " + it.category : "")));
+      t.appendChild(el("div", "muted", "Q" + it.position + (it.category ? " · " + it.category : "") + (it.aiGenerated ? " · ✨ AI" : "")));
       t.appendChild(el("b", null, it.title));
       head.append(t, el("span", "pill " + state, it.skipped ? "Skipped" : it.correct ? "Correct" : "Incorrect"));
       card.appendChild(head);

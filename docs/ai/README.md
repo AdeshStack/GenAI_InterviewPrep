@@ -24,6 +24,7 @@ Each note follows the same layout:
 | 09 | [Interview Practice: AI grading](09-interview-practice.md) | Mock tests with voice answers, AI grading against your notes (structured output + retrieval), reports, save to Misc | `practice/*`, `prompts/answer-grader.st`, `templates/practice.html` |
 | 10 | [RAG: what it is and where we use it](10-rag-in-this-app.md) | Definition, our retrieval-augmented grading (exact lookup), RAG vs fine-tuning, embeddings and vector stores, interview key points, Phase 3 plan | `PracticeService.answer`, `AnswerGrader`, `answer-grader.st` |
 | 11 | [Personal notes on every question](11-question-notes.md) | Note button on all tracker pages, saved per user in MySQL, editable, hidden until opened (not AI) | `note/*`, `static/notes/notes.js` |
+| 12 | [AI-generated interview questions](12-ai-generated-questions.md) | Every practice question is written by Gemini from your notes (RAG for generation), with an answer key, no repeats, validated output | `practice/QuestionGenerator.java`, `prompts/question-generator.st` |
 
 ## Architecture at a glance
 

@@ -27,7 +27,15 @@ public class PracticeAnswer {
     private String tracker;
 
     @Column(nullable = false)
-    private int questionId;           // id in questions/{tracker}.json
+    private int questionId;           // id in questions/{tracker}.json (for AI questions: the note it was inspired by)
+
+    private boolean aiGenerated;      // true when Gemini wrote the question (Interview Practice default)
+
+    @Column(columnDefinition = "TEXT")
+    private String referenceAnswer;   // AI-written answer key, used when grading AI questions
+
+    @Column(length = 1000)
+    private String inspiredBy;        // title of the study note the AI question was based on
 
     @Column(nullable = false, length = 1000)
     private String title;
@@ -71,6 +79,16 @@ public class PracticeAnswer {
         this.questionId = questionId;
         this.title = title.length() > 1000 ? title.substring(0, 1000) : title;
         this.category = category == null || category.length() <= 120 ? category : category.substring(0, 120);
+    }
+
+    // A question written by the AI, inspired by one of the user's notes.
+    static PracticeAnswer aiQuestion(int position, String tracker, int sourceId, String inspiredBy,
+                                     String question, String category, String referenceAnswer) {
+        PracticeAnswer a = new PracticeAnswer(position, tracker, sourceId, question, category);
+        a.aiGenerated = true;
+        a.referenceAnswer = referenceAnswer;
+        a.inspiredBy = inspiredBy == null || inspiredBy.length() <= 1000 ? inspiredBy : inspiredBy.substring(0, 1000);
+        return a;
     }
 
     void setSession(PracticeSession session) {
@@ -139,6 +157,9 @@ public class PracticeAnswer {
     public int getQuestionId() { return questionId; }
     public String getTitle() { return title; }
     public String getCategory() { return category; }
+    public boolean isAiGenerated() { return aiGenerated; }
+    public String getReferenceAnswer() { return referenceAnswer; }
+    public String getInspiredBy() { return inspiredBy; }
     public String getUserAnswer() { return userAnswer; }
     public boolean isAnswered() { return answered; }
     public boolean isSkipped() { return skipped; }
