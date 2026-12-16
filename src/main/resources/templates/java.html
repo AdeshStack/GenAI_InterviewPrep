@@ -173,6 +173,7 @@
 .rating-row .rtext{margin-left:4px}
 </style>
 <link rel="stylesheet" href="/ai-chat/ai-chat.css">
+<link rel="stylesheet" href="/notes/notes.css">
 </head>
 <body>
 
@@ -373,6 +374,7 @@ function renderCard(item){
 
   const card = document.createElement("div");
   card.className = "card" + (s.reviewed ? " reviewed" : "") + (s.important ? " important" : "");
+  card.dataset.id = id;   // used by the Note button (notes.js)
 
   const qRow = document.createElement("div");
   qRow.className = "q-row";
@@ -488,6 +490,8 @@ loadQuestions().then(loadState);
 </script>
 
 <!-- Interview AI Coach chat window (docs/ai/05-chat-window-frontend.md) -->
+<!-- Personal notes on every question (docs/ai/11-question-notes.md) -->
+<script src="/notes/notes.js" data-tracker="java" defer></script>
 <script src="/ai-chat/ai-chat.js" defer></script>
 </body>
 </html>

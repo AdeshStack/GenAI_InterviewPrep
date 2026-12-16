@@ -1,0 +1,40 @@
+/* Note button + editor added to every question by /notes/notes.js */
+:is(.rating,.rating-row) .note-btn{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border:1px solid #d6e2f5;border-radius:999px;background:#fff;color:#3b5478;
+  font:600 11.5px/1.4 "Inter","Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:.15s;white-space:nowrap}
+:is(.rating,.rating-row) .note-btn:hover{border-color:#2f6fed;color:#1d4fd1;background:#f4f8ff}
+:is(.rating,.rating-row) .note-btn .note-ico{font-size:12px}
+:is(.rating,.rating-row) .note-btn.has-note{border-color:#bcd3fb;background:#eef4ff;color:#1d4fd1}
+:is(.rating,.rating-row) .note-btn.is-open{border-color:#2f6fed;background:#2f6fed;color:#fff}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#2f6fed}
+:is(.rating,.rating-row) .note-btn.is-open .note-dot{background:#fff}
+.note-flash{position:absolute;right:0;bottom:calc(100% + 6px);padding:3px 8px;border-radius:6px;background:#12a150;color:#fff;
+  font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;animation:noteFlash 1.6s ease forwards}
+@keyframes noteFlash{0%{opacity:0;transform:translateY(4px)}12%,75%{opacity:1;transform:none}100%{opacity:0}}
+
+.note-panel{margin:10px 0 2px;padding:12px;border:1px solid #d6e2f5;border-radius:12px;
+  background:linear-gradient(180deg,#f7faff,#fff);box-shadow:0 6px 18px -10px rgba(47,111,237,.35);
+  font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;animation:noteIn .18s ease-out;text-align:left;cursor:auto}
+.note-panel.in-row-layout{margin:6px 14px 12px 42px}
+@media (max-width:600px){.note-panel.in-row-layout{margin-left:14px}}
+@keyframes noteIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.note-panel.busy{opacity:.7}
+.note-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.note-head b{font-size:12.5px;color:#13243d}
+.note-meta{font-size:11px;color:#7a8aa3}
+.note-panel textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:10px 12px;
+  border:1.5px solid #dbe5f3;border-radius:10px;background:#fff;color:#13243d;font:13px/1.55 "Inter","Segoe UI",system-ui,Arial,sans-serif;
+  white-space:pre-wrap}
+.note-panel textarea:focus{outline:none;border-color:#2f6fed;box-shadow:0 0 0 3px rgba(47,111,237,.14)}
+.note-err{color:#d1473e;font-size:12px;min-height:0;margin-top:6px}
+.note-err:empty{display:none}
+.note-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note-actions button{padding:6px 14px;border-radius:8px;font:600 12px "Inter","Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;border:1px solid transparent}
+.note-save{background:linear-gradient(135deg,#2f6fed,#4f46e5);color:#fff;box-shadow:0 6px 14px -8px rgba(47,111,237,.8)}
+.note-cancel{background:#fff;border-color:#dbe5f3 !important;color:#3b5478}
+.note-delete{background:#fff;border-color:#f5c9c6 !important;color:#d1473e}
+.note-delete:hover{background:#fdeeed}
+.note-actions button:disabled{opacity:.6;cursor:default}
+.note-hint{margin-left:auto;font-size:11px;color:#94a3b8}
+.note-count{font-size:11px;color:#94a3b8;font-variant-numeric:tabular-nums}
+@media print{.note-btn,.note-panel{display:none!important}}

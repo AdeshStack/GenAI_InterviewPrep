@@ -146,6 +146,17 @@ class AuthControllerTest {
     }
 
     @Test
+    void notesApi_requiresLogin_andJavaPageLoadsNotesScript() throws Exception {
+        mockMvc.perform(get("/api/notes/java")).andExpect(status().isUnauthorized());
+
+        String token = loginAndGetToken();
+        mockMvc.perform(get("/java").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(
+                        "<script src=\"/notes/notes.js\" data-tracker=\"java\" defer>")));
+    }
+
+    @Test
     void practicePage_requiresLogin_andRenders() throws Exception {
         mockMvc.perform(get("/practice"))
                 .andExpect(status().is3xxRedirection())

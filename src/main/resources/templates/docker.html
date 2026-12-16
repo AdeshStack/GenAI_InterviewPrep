@@ -37,6 +37,7 @@ h3{font-size:15px;line-height:1.35;margin:12px 0}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}}
 </style>
 <link rel="stylesheet" href="/ai-chat/ai-chat.css">
+<link rel="stylesheet" href="/notes/notes.css">
 </head>
 <body>
 <style>
@@ -224,6 +225,8 @@ document.getElementById("reset").addEventListener("click", async () => {
 loadQuestions().then(() => { bindCards(); return loadState(); });
 </script>
 <!-- Interview AI Coach chat window (docs/ai/05-chat-window-frontend.md) -->
+<!-- Personal notes on every question (docs/ai/11-question-notes.md) -->
+<script src="/notes/notes.js" data-tracker="docker" defer></script>
 <script src="/ai-chat/ai-chat.js" defer></script>
 </body>
 </html>
