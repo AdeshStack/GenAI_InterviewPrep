@@ -1,0 +1,489 @@
+{
+  "tracker": "docker",
+  "label": "Docker / CI-CD",
+  "questions": [
+    {
+      "id": 1,
+      "category": "Docker Fundamentals",
+      "title": "What is Docker and why is it used?",
+      "answer": "Docker is a containerization platform that packages an application together with its dependencies, libraries and configuration into a single, portable unit called a container. It solves the classic “it works on my machine” problem because the container runs identically on a laptop, a CI server, or production.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 2,
+      "category": "Docker Fundamentals",
+      "title": "What is a Container?",
+      "answer": "A container is a lightweight, isolated runtime instance created from an image. It shares the host machine&#x27;s OS kernel but has its own filesystem, process space, and network interface, which makes it much lighter and faster to start than a virtual machine.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 3,
+      "category": "Docker Fundamentals",
+      "title": "What is an Image?",
+      "answer": "A Docker image is a read-only template that contains the application code, runtime, libraries and settings needed to run it. Images are built in layers, and containers are simply running instances created from an image.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 4,
+      "category": "Docker Fundamentals",
+      "title": "Difference between an Image and a Container?",
+      "answer": "An image is the static blueprint (like a class), while a container is a running instance of that image (like an object). You can create many containers from the same image, each with its own writable layer and lifecycle.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 5,
+      "category": "Docker Fundamentals",
+      "title": "Difference between a Virtual Machine and a Container?",
+      "answer": "A VM virtualizes the hardware and runs a full guest OS with its own kernel, which makes it heavier and slower to boot. A container shares the host OS kernel and only isolates the process, filesystem and network, so it starts in seconds and uses far less memory/disk.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 6,
+      "category": "Docker Fundamentals",
+      "title": "What is Docker Registry and Docker Hub?",
+      "answer": "A Docker Registry is a service that stores and distributes Docker images. Docker Hub is the most common public registry; companies also run private registries (Nexus, ECR, ACR, Harbor) to store internal images securely.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 7,
+      "category": "Docker Fundamentals",
+      "title": "How would you explain Docker in an interview in one line, from real project experience?",
+      "answer": "In my project, we containerized each microservice with its own Dockerfile, pushed versioned images to a private registry, and Jenkins pulled and deployed those exact images to staging and production, so every environment ran the identical build.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 8,
+      "category": "Dockerfile & Images",
+      "title": "What is a Dockerfile?",
+      "answer": "A Dockerfile is a plain text file containing a sequence of instructions (FROM, COPY, RUN, CMD, etc.) that Docker reads to build an image automatically and repeatably.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 9,
+      "category": "Dockerfile & Images",
+      "title": "Difference between CMD and ENTRYPOINT?",
+      "answer": "ENTRYPOINT defines the fixed command that always runs when the container starts, while CMD supplies default arguments that can be easily overridden at `docker run`. A common pattern is ENTRYPOINT [&quot;java&quot;,&quot;-jar&quot;,&quot;app.jar&quot;] with CMD used only for optional default arguments.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 10,
+      "category": "Dockerfile & Images",
+      "title": "What is a multi-stage Docker build and why use it?",
+      "answer": "A multi-stage build uses multiple FROM statements in one Dockerfile — one stage compiles/builds the app (e.g. with the full Maven + JDK toolchain), and a final, much smaller stage (e.g. a slim JRE) copies over only the built artifact. This keeps the final production image small and avoids shipping build tools, source code or secrets.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 11,
+      "category": "Dockerfile & Images",
+      "title": "What is .dockerignore used for?",
+      "answer": "Similar to .gitignore, .dockerignore excludes files (like .git, target/, node_modules, local .env files) from the build context, which makes builds faster and prevents accidentally baking secrets or unnecessary files into the image.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 12,
+      "category": "Dockerfile & Images",
+      "title": "How do you optimize a Docker image (layer caching, image size)?",
+      "answer": "Order instructions from least to most frequently changing (e.g. copy pom.xml and run dependency resolution before copying source code) so Docker&#x27;s layer cache is reused across builds. Use slim/alpine base images, multi-stage builds, and combine related RUN commands to reduce the number of layers and final image size.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 13,
+      "category": "Dockerfile & Images",
+      "title": "What is image tagging and why does it matter in production?",
+      "answer": "Tagging assigns a version identifier to an image, e.g. myapp:1.4.2 or myapp:git-sha. Using immutable, specific tags (not just `latest`) is important in production so you always know exactly which build is running and can roll back to a precise previous version.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 14,
+      "category": "Docker Commands",
+      "title": "Command to build a Docker image",
+      "answer": "`docker build -t image-name .` — builds an image from the Dockerfile in the current directory and tags it as image-name.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 15,
+      "category": "Docker Commands",
+      "title": "Command to run a container",
+      "answer": "`docker run -d --name container-name image-name` — starts a container in detached (background) mode from the given image.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 16,
+      "category": "Docker Commands",
+      "title": "Command to list running containers",
+      "answer": "`docker ps` — shows all currently running containers.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 17,
+      "category": "Docker Commands",
+      "title": "Command to list all containers (including stopped)",
+      "answer": "`docker ps -a` — lists every container regardless of its current state.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 18,
+      "category": "Docker Commands",
+      "title": "Command to stop a container",
+      "answer": "`docker stop container-name` — gracefully stops a running container.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 19,
+      "category": "Docker Commands",
+      "title": "Command to start a stopped container",
+      "answer": "`docker start container-name` — restarts a container that was previously stopped.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 20,
+      "category": "Docker Commands",
+      "title": "Command to remove a container",
+      "answer": "`docker rm -f container-name` — force-removes a container, even if it&#x27;s currently running.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 21,
+      "category": "Docker Commands",
+      "title": "Command to remove an image",
+      "answer": "`docker rmi image-name` — deletes a local image (fails if a container is still using it, unless you add -f).",
+      "answerFormat": "html"
+    },
+    {
+      "id": 22,
+      "category": "Docker Commands",
+      "title": "Command to view container logs",
+      "answer": "`docker logs -f container-name` — streams (follows) the logs of a container in real time, useful for live debugging.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 23,
+      "category": "Docker Commands",
+      "title": "Command to create a Docker network",
+      "answer": "`docker network create microservice-network` — creates a custom bridge network that containers can join to communicate by name.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 24,
+      "category": "Docker Commands",
+      "title": "Command to inspect a Docker network",
+      "answer": "`docker network inspect network-name` — shows detailed JSON output including which containers are attached and their IP addresses.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 25,
+      "category": "Networking & Volumes",
+      "title": "What is a Docker Network?",
+      "answer": "A Docker network is a virtual network that lets containers discover and communicate with each other, isolated from the host network unless explicitly published.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 26,
+      "category": "Networking & Volumes",
+      "title": "Why is a custom Docker network important for microservices?",
+      "answer": "Containers on the same custom network can reach each other using their container/service name as a hostname (e.g. http://service-registry:8761), which is essential for microservices that need to call one another without hardcoding IPs.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 27,
+      "category": "Networking & Volumes",
+      "title": "Why doesn't 'localhost' work between two containers?",
+      "answer": "Inside a container, `localhost` always refers to that same container, not the host machine or a sibling container. To reach another container you must use its container/service name over a shared Docker network, or the host&#x27;s actual IP.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 28,
+      "category": "Networking & Volumes",
+      "title": "What is host.docker.internal used for?",
+      "answer": "It&#x27;s a special DNS name Docker provides so a container can reach services running on the host machine itself (e.g. a database running natively on your laptop, not in a container).",
+      "answerFormat": "html"
+    },
+    {
+      "id": 29,
+      "category": "Networking & Volumes",
+      "title": "What is a Volume in Docker and why use it?",
+      "answer": "A volume is Docker-managed storage that persists data outside the container&#x27;s writable layer. Since containers are ephemeral, anything written inside them is lost when the container is removed — volumes (or bind mounts) keep data like database files safe across container restarts/recreation.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 30,
+      "category": "Networking & Volumes",
+      "title": "What is Port Mapping and how do you do it?",
+      "answer": "Port mapping exposes a container&#x27;s internal port on the host machine so external clients can reach it, using the -p flag: `docker run -p 8080:8080 image-name` maps host port 8080 to container port 8080.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 31,
+      "category": "Networking & Volumes",
+      "title": "How do microservices typically communicate with each other in a Dockerized setup?",
+      "answer": "They&#x27;re placed on the same custom Docker network and call each other using service/container names as hostnames (e.g. http://order-service:8080), often through a service registry or API gateway rather than hardcoded IPs.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 32,
+      "category": "Docker Compose",
+      "title": "What is Docker Compose and when do you use it?",
+      "answer": "Docker Compose is a tool for defining and running multi-container applications using a single YAML file (docker-compose.yml). It&#x27;s ideal for local development or small deployments where you need several services (app, database, cache) running together with one command.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 33,
+      "category": "Docker Compose",
+      "title": "Commands to start and stop a Compose stack",
+      "answer": "`docker compose up -d` starts all defined services in the background; `docker compose down` stops and removes the containers, networks (and optionally volumes) created by Compose.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 34,
+      "category": "CI/CD Fundamentals",
+      "title": "What is CI/CD?",
+      "answer": "CI/CD stands for Continuous Integration and Continuous Delivery/Deployment. CI automates building and testing every code change frequently, while CD automates packaging and releasing that change to staging or production reliably and repeatably.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 35,
+      "category": "CI/CD Fundamentals",
+      "title": "Difference between Continuous Delivery and Continuous Deployment?",
+      "answer": "Continuous Delivery means every change that passes the pipeline is automatically prepared and ready to release, but a human still clicks “deploy” to production. Continuous Deployment goes one step further and releases automatically to production with no manual approval, as long as all checks pass.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 36,
+      "category": "CI/CD Fundamentals",
+      "title": "Why is CI/CD important in a real project?",
+      "answer": "It catches integration bugs early (by building/testing on every commit), removes manual, error-prone release steps, and lets a team ship smaller changes more frequently and confidently, with a fast, consistent rollback path if something breaks.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 37,
+      "category": "Jenkins Fundamentals",
+      "title": "What is Jenkins?",
+      "answer": "Jenkins is an open-source automation server widely used to build CI/CD pipelines — it can compile code, run tests, build Docker images, and deploy applications automatically whenever code changes.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 38,
+      "category": "Jenkins Fundamentals",
+      "title": "What is a Jenkins Pipeline?",
+      "answer": "A Jenkins Pipeline is code (usually written in a Jenkinsfile) that defines the entire build-test-deploy process as a series of automated stages, so the whole delivery process is version-controlled alongside the application code.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 39,
+      "category": "Jenkins Fundamentals",
+      "title": "What is a Jenkinsfile?",
+      "answer": "A Jenkinsfile is a text file, checked into the source repository, that defines the pipeline as code — its stages, steps, and post-build actions — so the pipeline itself is versioned and reviewed like any other code change.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 40,
+      "category": "Jenkins Fundamentals",
+      "title": "Difference between Declarative and Scripted Pipeline?",
+      "answer": "Declarative pipelines use a simpler, structured, opinionated syntax (pipeline { stages { ... } }) that&#x27;s easier to read and maintain. Scripted pipelines use full Groovy code for maximum flexibility, at the cost of being more complex to write and debug.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 41,
+      "category": "Jenkins Fundamentals",
+      "title": "What are Jenkins Agents?",
+      "answer": "Agents (formerly called “slaves”) are the worker machines/containers where Jenkins actually executes pipeline jobs, while the Jenkins controller (master) schedules work and manages the UI/configuration.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 42,
+      "category": "Jenkins Pipeline Details",
+      "title": "What are stages in a Jenkins Pipeline?",
+      "answer": "Stages divide a pipeline into logical, visualized phases such as Checkout, Build, Test, and Deploy, making it easy to see exactly where a pipeline succeeded or failed.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 43,
+      "category": "Jenkins Pipeline Details",
+      "title": "What is a post block used for?",
+      "answer": "The `post` block defines actions that run after the pipeline (or a stage) finishes, based on the outcome — e.g. `always` to clean up the workspace, `success` to send a passing notification, or `failure` to alert the team.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 44,
+      "category": "Jenkins Pipeline Details",
+      "title": "How do you trigger Jenkins builds automatically?",
+      "answer": "Common triggers are Git webhooks (build fires immediately when code is pushed), SCM polling (Jenkins periodically checks for new commits), or cron-style scheduled triggers for nightly/periodic builds.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 45,
+      "category": "Jenkins Pipeline Details",
+      "title": "What is SCM polling?",
+      "answer": "SCM polling is a trigger method where Jenkins checks the source repository on a fixed interval (e.g. every 5 minutes) for new commits and starts a build if changes are found — simpler to set up than webhooks but less immediate.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 46,
+      "category": "Jenkins Pipeline Details",
+      "title": "How does Jenkins integrate with Git?",
+      "answer": "Through the Git plugin: you configure the repository URL and credentials in the job/pipeline, and Jenkins clones/checks out the code at the start of the pipeline, optionally triggered by a webhook on push.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 47,
+      "category": "Jenkins Pipeline Details",
+      "title": "What is the Jenkins workspace?",
+      "answer": "The workspace is the working directory on the agent where Jenkins checks out source code and runs build steps for a given job — each job typically gets its own workspace directory.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 48,
+      "category": "Jenkins Pipeline Details",
+      "title": "What are Jenkins plugins, and name a few commonly used ones?",
+      "answer": "Plugins extend Jenkins&#x27; core functionality. Commonly used ones include the Git plugin (SCM integration), Docker Pipeline plugin, Maven Integration plugin, Credentials Binding, Blue Ocean (UI), and Slack Notification.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 49,
+      "category": "Jenkins Security & Reuse",
+      "title": "How do you store secrets securely in Jenkins?",
+      "answer": "Using Jenkins&#x27; built-in Credentials Manager, secrets (passwords, tokens, SSH keys) are stored encrypted and referenced by an ID in the pipeline (e.g. withCredentials block), so they never appear in plain text in the Jenkinsfile or logs.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 50,
+      "category": "Jenkins Security & Reuse",
+      "title": "What is a Jenkins Shared Library and why use one?",
+      "answer": "A Shared Library is a separate Git repository holding reusable Groovy pipeline code (common stages, functions, notification logic) that multiple Jenkinsfiles across different projects can import, avoiding duplicated pipeline logic.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 51,
+      "category": "Jenkins Security & Reuse",
+      "title": "How do you restart Jenkins safely?",
+      "answer": "Either through the Jenkins UI (Manage Jenkins &gt; Restart, which waits for running builds to finish) or via the underlying service command (e.g. `systemctl restart jenkins`), which is more abrupt and can interrupt in-progress builds.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 52,
+      "category": "Jenkins + Docker/Maven",
+      "title": "What role does Docker play inside a Jenkins pipeline?",
+      "answer": "Docker provides a consistent, isolated build environment — a pipeline stage can run inside a specific Docker image (with the exact JDK/Node/Maven version needed), and Jenkins can also build and push application Docker images as part of the deploy stage.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 53,
+      "category": "Jenkins + Docker/Maven",
+      "title": "How do you build a Docker image from within a Jenkins pipeline?",
+      "answer": "By running Docker build commands inside a pipeline stage, e.g. `sh &#x27;docker build -t myapp:${BUILD_NUMBER} .&#x27;`, often followed by `docker push` to a registry so the image can be pulled by the deployment environment.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 54,
+      "category": "Jenkins + Docker/Maven",
+      "title": "What is Maven's role in a Jenkins pipeline?",
+      "answer": "Maven compiles the Java application, runs unit tests, resolves dependencies, and packages the output into a JAR/WAR — Jenkins simply invokes Maven commands (like `mvn clean package`) as pipeline steps.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 55,
+      "category": "Jenkins + Docker/Maven",
+      "title": "How do you skip tests during a Maven build, and when would you (not) do that?",
+      "answer": "`mvn clean package -DskipTests` skips running tests. It&#x27;s occasionally used for a quick local/debug build, but skipping tests in a real CI pipeline is generally discouraged since it removes the safety net CI is meant to provide.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 56,
+      "category": "Build & Artifacts",
+      "title": "What is an artifact in Jenkins/CI terminology?",
+      "answer": "An artifact is a build output that&#x27;s archived for later use — typically a JAR, WAR, or Docker image — which can be published to a repository (Nexus/Artifactory) or a registry and later deployed without rebuilding.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 57,
+      "category": "Build & Artifacts",
+      "title": "Difference between build and deployment?",
+      "answer": "A build compiles source code and produces artifacts (e.g. a JAR or Docker image) — it doesn&#x27;t run anywhere yet. Deployment takes that already-built artifact and releases/runs it in a target environment (staging, production).",
+      "answerFormat": "html"
+    },
+    {
+      "id": 58,
+      "category": "Deployment Strategies",
+      "title": "What is Blue-Green deployment?",
+      "answer": "Blue-Green deployment keeps two identical production environments (Blue = current live, Green = new version). Traffic is switched from Blue to Green only once Green is verified healthy, giving near-zero downtime and an instant rollback (just switch traffic back to Blue).",
+      "answerFormat": "html"
+    },
+    {
+      "id": 59,
+      "category": "Deployment Strategies",
+      "title": "What is a Rolling deployment?",
+      "answer": "A rolling deployment gradually replaces old instances with new ones a few at a time, so the application stays available throughout, though both versions run simultaneously for a short period.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 60,
+      "category": "Deployment Strategies",
+      "title": "What is Canary deployment?",
+      "answer": "Canary deployment releases the new version to a small subset of users/traffic first, monitors metrics/errors, and only rolls it out to everyone once it&#x27;s proven stable — reducing the blast radius of a bad release.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 61,
+      "category": "Deployment Strategies",
+      "title": "How would you roll back a bad production deployment?",
+      "answer": "With Blue-Green, roll back by switching traffic back to the previous (still-running) environment instantly. With rolling/canary deployments, redeploy the last known-good, tagged image/artifact through the same pipeline used to deploy the bad one, keeping the process auditable and repeatable.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 62,
+      "category": "Notifications & Microservices",
+      "title": "How do you send build/deploy notifications from Jenkins?",
+      "answer": "Through plugins/integrations that post to Email, Slack, or Microsoft Teams, typically configured in the pipeline&#x27;s `post` block so the team is notified automatically on success or failure.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 63,
+      "category": "Notifications & Microservices",
+      "title": "How does Jenkins support a microservices architecture?",
+      "answer": "Each microservice typically gets its own Jenkinsfile/pipeline, so services can be built, tested, and deployed independently and in parallel, rather than one large pipeline coupling every service together.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 64,
+      "category": "Scenario Questions (3 YOE)",
+      "title": "A Jenkins pipeline suddenly starts failing at the Docker build stage only in CI, but works locally — how do you debug it?",
+      "answer": "Check for environment differences first: is the Jenkins agent&#x27;s Docker daemon version different, is the build using a stale layer cache, are required build args/secrets missing on the agent, or is disk space low on the agent. I&#x27;d reproduce by SSHing into the agent (or running the exact same `docker build` command Jenkins runs) to isolate whether it&#x27;s a pipeline configuration issue or an environment issue.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 65,
+      "category": "Scenario Questions (3 YOE)",
+      "title": "Your Docker image size keeps growing across releases — how would you investigate and fix it?",
+      "answer": "I&#x27;d run `docker history image-name` to see which layers are largest, check for unnecessary files being copied (missing .dockerignore), unused build tools left in the final image, and switch to a multi-stage build with a slim/alpine runtime image so only the final artifact ships, not the whole build toolchain.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 66,
+      "category": "Scenario Questions (3 YOE)",
+      "title": "How do you keep secrets out of a Docker image and Jenkins logs entirely?",
+      "answer": "Never bake secrets into the Dockerfile with COPY/ENV — instead inject them at runtime via environment variables or a secrets manager. In Jenkins, use the Credentials Manager with `withCredentials`, mask sensitive values in console output, and avoid printing environment variables in build steps.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 67,
+      "category": "Scenario Questions (3 YOE)",
+      "title": "How would you add basic CI/CD security checks to an existing pipeline?",
+      "answer": "Add a dependency vulnerability scan (e.g. OWASP Dependency-Check or Trivy for the Docker image) as an early pipeline stage that fails the build above a severity threshold, plus static code analysis (SonarQube), and ensure credentials are scoped with least privilege.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 68,
+      "category": "Scenario Questions (3 YOE)",
+      "title": "How would you achieve a zero-downtime deployment for a Spring Boot microservice?",
+      "answer": "Use a Blue-Green or rolling deployment behind a load balancer: bring up the new version, wait for its health-check endpoint to report healthy, shift traffic over gradually (or all at once for Blue-Green), and only then terminate the old instances — with the previous version kept ready for an instant rollback.",
+      "answerFormat": "html"
+    },
+    {
+      "id": 69,
+      "category": "Scenario Questions (3 YOE)",
+      "title": "Give a 60-second answer: \"Walk me through your CI/CD setup on your last project.\"",
+      "answer": "“We used Jenkins with a Jenkinsfile checked into each microservice&#x27;s repo. A GitHub webhook triggered the pipeline on every push, which ran Maven build and unit tests, built a Docker image tagged with the Git commit SHA, pushed it to our private registry, then deployed to a staging environment via a rolling update. After manual QA sign-off, the same image was promoted to production using a Blue-Green strategy, so we could roll back instantly if monitoring showed errors after the switch.”",
+      "answerFormat": "html"
+    }
+  ]
+}

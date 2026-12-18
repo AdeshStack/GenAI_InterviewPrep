@@ -1,0 +1,4 @@
+{ "tracker": "dup", "label": "Dup", "questions": [
+  { "id": 1, "title": "First" },
+  { "id": 1, "title": "Same id again" }
+] }

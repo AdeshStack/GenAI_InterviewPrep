@@ -1,0 +1,272 @@
+{
+  "tracker": "azure",
+  "label": "Azure",
+  "questions": [
+    {
+      "id": 1,
+      "number": 1,
+      "title": "What is Microsoft Azure?",
+      "answer": "Microsoft Azure is a cloud computing platform provided by Microsoft that offers services like virtual machines, storage, databases, networking, and application hosting. It helps organizations build, deploy, and manage applications in the cloud with scalability, security, and high availability.\n\nKey features:\n1. Scalable — increase/decrease resources anytime\n2. Pay-as-you-go — pay only for what you use\n3. Highly available — Microsoft manages uptime and reliability\n4. Secure — built-in security and identity management\n5. Global — data centers across many countries",
+      "answerFormat": "text"
+    },
+    {
+      "id": 2,
+      "number": 2,
+      "title": "What are the different types of cloud models?",
+      "answer": "1. Public Cloud\nInfrastructure is owned and managed by a third-party provider (Azure, AWS, GCP). Resources are shared among multiple customers over the internet.\nFeatures: pay-as-you-go, highly scalable, no hardware maintenance, accessible from anywhere.\nExample: Hosting a Spring Boot application on Azure App Service.\n\n2. Private Cloud\nDedicated to a single organization — hosted in the company's own data center or managed by a third party.\nFeatures: more security and control, custom infrastructure, more expensive than public cloud.\nExample: A bank maintaining its own cloud infrastructure for sensitive customer data.\n\n3. Hybrid Cloud\nCombines public and private cloud. Sensitive data stays in the private cloud; scalable applications run on the public cloud.\nFeatures: flexible, cost-effective, better security balance.\nExample: A company stores customer data privately but hosts frontend applications on Azure.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 3,
+      "number": 3,
+      "title": "Difference between IaaS, PaaS, and SaaS?",
+      "answer": "1. IaaS (Infrastructure as a Service)\nProvider gives: virtual machines, storage, networking, servers.\nYou manage: OS, runtime, applications, data.\nAnalogy: an unfurnished room — you customize it however you like.\n\n2. PaaS (Platform as a Service)\nProvider manages: infrastructure, OS, runtime, scaling.\nYou manage: application code and data only.\nBest when developers want to focus purely on coding.\nAnalogy: a furnished room — everything is already there, you just move in.\n\n3. SaaS (Software as a Service)\nThe complete software is provided over the internet. Users just use the software — no infrastructure or deployment management.\nExamples: Microsoft 365, Gmail, Dropbox.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 4,
+      "number": 4,
+      "title": "What are Azure Regions and Availability Zones?",
+      "answer": "Azure Region\nA geographical area containing one or more data centers managed by Microsoft. Each region serves nearby users for lower latency, better performance, and data compliance.\nExamples: East US, West Europe, Central India, Southeast Asia.\n\nAvailability Zone (AZ)\nPhysically separate data centers within the same Azure Region. Each zone has independent power, cooling, and networking. If one zone fails, another zone keeps the application running.\n\nPurpose: Availability Zones improve fault tolerance, high availability, and disaster recovery.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 5,
+      "number": 5,
+      "title": "What is Azure Resource Manager (ARM)?",
+      "answer": "Azure Resource Manager (ARM) is the deployment and management service in Microsoft Azure. It helps you create, manage, organize, and deploy resources consistently through a single management layer.\n\nAzure Resources are services like: Virtual Machines, Storage Accounts, Databases, Virtual Networks, App Services — ARM manages all of them together.\n\nKey features of ARM:\n1. Resource Group Management — ARM organizes resources into Resource Groups.\n2. Infrastructure as Code (IaC) — deployments via ARM Templates (JSON) or Bicep.\n3. Role-Based Access Control (RBAC) — permissions and access control, e.g. Developer -> only app access, Admin -> full access.\n4. Consistent Deployment — the same infrastructure can be deployed repeatedly across Dev, QA (a safe testing area that looks like the real live system), and Production.\n5. Monitoring and Tagging — supports tags, policies, monitoring, and cost tracking.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 6,
+      "number": 7,
+      "title": "Difference between scaling up and scaling out?",
+      "answer": "1. Scaling Up (Vertical Scaling)\nIncreasing the power of an existing server — more CPU, more RAM, more storage.\nAdvantages: simple to implement, no major architecture changes.\nDisadvantages: hardware limit exists, downtime may occur, single point of failure.\n\n2. Scaling Out (Horizontal Scaling)\nAdding more servers/instances so multiple servers share the load instead of one server growing bigger.\nExample: going from 1 instance to 5 instances.\nAdvantages: highly scalable, better availability, fault tolerant.\nDisadvantages: more complex architecture, requires load balancing.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 7,
+      "number": 8,
+      "title": "What is Azure Virtual Machine?",
+      "answer": "Azure Virtual Machine (VM) — think of it as an empty computer (\"khali computer\") you configure yourself.\n\nAn Azure VM is a service that lets you create and run virtual servers in the cloud. It's part of the IaaS model. With Azure VM you can install operating systems, run applications, host websites/APIs, and configure servers just like a physical machine — without buying hardware.\n\nFeatures:\n1. Multiple operating systems — Windows Server, Linux (Ubuntu, CentOS, etc.)\n2. Full control — OS configuration, software installation, networking, security settings\n3. Scalable — increase CPU/RAM, resize VM anytime, create multiple VM instances\n4. Pay-as-you-go — you pay only for the resources used",
+      "answerFormat": "text"
+    },
+    {
+      "id": 8,
+      "number": 9,
+      "title": "What is Azure App Service?",
+      "answer": "Azure App Service — think of it as a computer that already has everything installed (like Java, an IDE, etc.) so you only worry about the code.\n\nAzure App Service is a PaaS offering used to build, deploy, host, and scale web applications, REST APIs, and backend services without managing servers.\n\nFeatures:\n1. Auto Scaling — automatically increases/decreases instances based on traffic\n2. High Availability — Azure manages uptime and infrastructure reliability\n3. CI/CD Integration — integrates with GitHub, Azure DevOps, Jenkins for automatic deployments\n4. Custom Domains & SSL — supports custom domains and HTTPS/SSL certificates\n5. Deployment Slots — Dev, Staging, Production slots for safer deployments",
+      "answerFormat": "text"
+    },
+    {
+      "id": 9,
+      "number": 10,
+      "title": "What is Azure Storage Account?",
+      "answer": "An Azure Storage Account provides a unique namespace to store and manage data in the cloud. It's a container for Azure storage services: Blob Storage, File Storage, Queue Storage, and Table Storage.\n\nWhy we use it: to store files, images, videos, backups, logs, application data, and messages/queues with high availability and scalability.\n\nTypes of storage services:\n1. Blob Storage — images, videos, documents, large unstructured data. Example: uploading profile pictures in a Spring Boot application.\n2. File Storage — shared file storage accessible via the SMB protocol. Example: shared folders between applications.\n3. Queue Storage — messages between applications/services. Example: microservice communication.\n4. Table Storage — NoSQL key-value storage for structured data. Example: large-scale metadata storage.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 10,
+      "number": 11,
+      "title": "What is Azure CDN?",
+      "answer": "Azure CDN (Content Delivery Network) delivers web content to users faster by caching content at geographically distributed edge locations.\n\nWhy we use it: when users access content from a far-away server, loading is slower. Azure CDN stores cached copies closer to users, reducing latency and improving performance.\n\nExample:\nYour application server is hosted in Central India. A user from Europe requests an image.\n- Without CDN: the image comes directly from India -> slower\n- With CDN: the image is cached on a Europe edge server -> faster",
+      "answerFormat": "text"
+    },
+    {
+      "id": 11,
+      "number": 13,
+      "title": "What is Azure Load Balancer?",
+      "answer": "Azure Load Balancer distributes incoming network traffic across multiple servers or virtual machines. It improves availability, increases scalability, and prevents server overload.\n\nTypes:\n1. Public Load Balancer — for internet-facing applications. Example: public website, public APIs.\n2. Internal Load Balancer — for internal/private traffic inside a network. Example: backend microservices, internal applications.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 12,
+      "number": 14,
+      "title": "Difference between Load Balancer and Application Gateway?",
+      "answer": "1. Azure Load Balancer\nWorks at Layer 4 (Transport Layer). Distributes traffic based on IP address and TCP/UDP ports. Does not understand URLs, HTTP headers, or cookies.\nUse cases: balancing traffic between VMs, database servers.\n\n2. Azure Application Gateway\nWorks at Layer 7 (Application Layer). Understands HTTP, HTTPS, URLs, headers, and cookies, so it can make routing decisions based on application-level data.\n\nExample flow — Load Balancer:\nUsers -> Azure Load Balancer -> VM1 / VM2 / VM3 (each running the Spring Boot app)\nIf 300 users send requests: 100 go to VM1, 100 to VM2, 100 to VM3.\n\nExample flow — Application Gateway (routes by URL path):\nUsers -> Application Gateway\n  /api/*    -> Backend Service\n  /admin/*  -> Admin Service\n  /images/* -> Image Service",
+      "answerFormat": "text"
+    },
+    {
+      "id": 13,
+      "number": 15,
+      "title": "What is Azure Virtual Network (VNet)?",
+      "answer": "Azure Virtual Network (VNet) — think of it as the internal connection linking an application to its database.\n\nVNet is a networking service that lets Azure resources communicate securely with each other, the internet, and on-premises networks. It's essentially a private network in the cloud.\n\nWhy we use it: secure communication between resources, isolating applications, controlling traffic flow, and connecting cloud with on-premise systems.\n\nKey components:\n1. Subnet — divides a VNet into smaller networks, e.g. an app subnet and a database subnet.\n2. IP Address Range — VNet uses private IP ranges like 10.0.0.0/16.\n3. Network Security Group (NSG) — acts like a firewall controlling incoming/outgoing traffic.\n4. Route Tables — control network routing paths.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 14,
+      "number": 16,
+      "title": "What is Azure Functions?",
+      "answer": "Azure Functions — think of it like an online IDE for small pieces of code.\n\nAzure Functions is a serverless compute service that lets you run small pieces of code (functions) without managing servers or infrastructure. You write the business logic; Azure handles server provisioning, scaling, monitoring, and availability.\n\nCommon triggers:\n- HTTP Trigger — REST API request\n- Timer Trigger — run every night at 12 AM\n- Blob Trigger — file uploaded to storage\n- Service Bus Trigger — message arrives in a queue\n- Event Grid Trigger — react to Azure events",
+      "answerFormat": "text"
+    },
+    {
+      "id": 15,
+      "number": 17,
+      "title": "Difference between Azure Functions and Logic Apps?",
+      "answer": "Azure Logic Apps is a serverless workflow automation service used to automate tasks, integrate systems, and connect different applications/services together — mostly using a low-code/no-code visual designer.\n\nReal-world example:\n1. Customer uploads a file\n2. Save file to Blob Storage\n3. Send email notification\n4. Create database entry\n5. Notify Teams channel\n\nInstead of writing backend code for all of this, you design the workflow visually in Logic Apps.\n\nIn short: Azure Functions is for writing custom code triggered by events; Logic Apps is for visually orchestrating workflows across services.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 16,
+      "number": 18,
+      "title": "What are triggers and bindings in Azure Functions?",
+      "answer": "Triggers and bindings connect your function to external services without writing a lot of boilerplate code.\n\nTrigger\nWhat starts or executes the function — \"why should this function run?\" Every Azure Function must have exactly one trigger.\n\nBinding\nAutomatically connects your function to another service — Blob Storage, Service Bus, Cosmos DB, Queue Storage, Event Hub — without writing full SDK integration code manually.\n\nTypes of bindings:\n- Input Binding — read data\n- Output Binding — write/send data",
+      "answerFormat": "text"
+    },
+    {
+      "id": 17,
+      "number": 19,
+      "title": "What is Azure Service Bus?",
+      "answer": "Azure Service Bus is a cloud-based message broker used for communication between applications, microservices, and distributed systems. It lets different services communicate asynchronously using messages.\n\nWhy we need it: in microservices, services should not depend on each other being always online — Service Bus decouples them via messaging.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 18,
+      "number": 20,
+      "title": "Difference between Queue Storage and Service Bus?",
+      "answer": "Both Azure Queue Storage and Azure Service Bus are messaging services, but they target different levels of complexity and reliability.\n\nQueue Storage\nA lightweight queue service inside Azure Storage. Best for background jobs, simple async processing, small applications, and basic microservice communication.\n\nService Bus\nA more advanced, enterprise-grade message broker (see Q19) — suited for complex messaging patterns, guaranteed ordering, and richer features than plain Queue Storage.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 19,
+      "number": 21,
+      "title": "What is Event Grid?",
+      "answer": "Azure Event Grid is a fully managed event routing service used to build event-driven architectures in Azure. It lets services and applications react automatically when events happen.\n\nExample flow:\nFile upload in Blob Storage -> Event Grid detects the event -> triggers an Azure Function, sends a notification, etc.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 20,
+      "number": 22,
+      "title": "What is Event Hub?",
+      "answer": "Azure Event Hubs is a high-throughput event streaming platform used to collect, ingest, and process millions of events or telemetry data in real time.\n\nDesigned for: big data streaming, telemetry ingestion, log collection, IoT data, and real-time analytics.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 21,
+      "number": 23,
+      "title": "Difference between Event Hub and Kafka?",
+      "answer": "Azure Event Hubs and Apache Kafka are both used for high-throughput event streaming and are conceptually very similar.\n\nThe main difference: Event Hubs is a fully managed Azure cloud service, while Kafka is an open-source distributed streaming platform you typically manage yourself (or via a managed Kafka offering).",
+      "answerFormat": "text"
+    },
+    {
+      "id": 22,
+      "number": 24,
+      "title": "What is Azure API Management?",
+      "answer": "Azure API Management is an API gateway service that helps organizations securely expose and manage APIs — including publishing, securing, versioning, throttling, and monitoring them.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 23,
+      "number": 25,
+      "title": "How do you secure APIs in Azure?",
+      "answer": "APIs in Azure are commonly secured using:\n1. Azure AD authentication\n2. JWT tokens\n3. Azure API Management policies\n4. HTTPS\n5. Managed Identity\n6. Azure Key Vault for secret management",
+      "answerFormat": "text"
+    },
+    {
+      "id": 24,
+      "number": 26,
+      "title": "What is Managed Identity in Azure?",
+      "answer": "Managed Identity provides an automatically managed identity for Azure resources so they can securely access other Azure services.\n\nWhy we need it: normally applications store client secrets, passwords, and connection credentials — which is risky because secrets can leak. Managed Identity removes this need.\n\nFlow:\nAzure automatically gives an identity to the app\n  -> App requests a token\n  -> Azure AD validates the identity\n  -> Access granted",
+      "answerFormat": "text"
+    },
+    {
+      "id": 25,
+      "number": 27,
+      "title": "What is Azure Key Vault?",
+      "answer": "Azure Key Vault is a secure Azure service used to centrally and securely store and manage secrets, passwords, API keys, certificates, and encryption keys.\n\nWhy we need it: without Key Vault, developers may store secrets in application.properties, environment variables, source code, or config files — all of which are insecure places to keep sensitive data.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 26,
+      "number": 29,
+      "title": "What is Cosmos DB?",
+      "answer": "Azure Cosmos DB is a fully managed, globally distributed NoSQL database service that provides high scalability, low latency, and multiple consistency models for modern cloud applications.\n\nTraditional relational databases can struggle with huge traffic, global users, massive scaling, and real-time applications — Cosmos DB is designed to solve these problems.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 27,
+      "number": 30,
+      "title": "Difference between SQL Database and Cosmos DB?",
+      "answer": "Azure SQL Database is a relational database service optimized for structured transactional workloads.\n\nAzure Cosmos DB is a globally distributed NoSQL database optimized for massive scalability, flexible schemas, and low-latency access.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 28,
+      "number": 31,
+      "title": "What consistency levels are available in Cosmos DB?",
+      "answer": "1. Strong Consistency\nEvery read gets the latest committed write immediately (write -> immediately visible everywhere).\nAdvantages: most accurate data.\nDisadvantages: higher latency, lower availability globally.\nUse cases: banking, financial systems.\n\n2. Bounded Staleness\nReads may lag behind writes, but only by a specific time or a specific number of versions (e.g. data can be at most 5 seconds old).\nUse cases: inventory systems, order tracking.\n\n3. Session Consistency (most common)\nA user always sees their own latest writes (user writes data -> same user reads latest data); other users may briefly see slightly older data.\nAdvantages: good balance of performance, scalability, and consistency.\nUse cases: web applications, user profiles, shopping carts.\n\n4. Consistent Prefix\nReads never see out-of-order writes — if writes happen A -> B -> C, you will never see A -> C, but you may temporarily miss the latest updates.\nUse cases: event processing, logging systems.\n\n5. Eventual Consistency\nEventually all replicas become consistent, with no guarantee of immediate consistency — data syncs eventually.\nAdvantages: lowest latency, highest throughput.\nUse cases: social media feeds, analytics, recommendations.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 29,
+      "number": 32,
+      "title": "What is Azure Redis Cache?",
+      "answer": "Azure Redis Cache is an in-memory cache service that improves application performance by storing frequently used data in RAM.\n\nWhy we need it: repeated database queries can be slow.\n- Without cache: User Request -> Database Query -> Response\n- With Redis Cache: User Request -> Redis Cache -> (if data exists, return immediately; otherwise Database -> Cache -> User)\n\n\"In-memory\" means the data is stored in the computer's RAM instead of on a hard disk or SSD.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 30,
+      "number": 33,
+      "title": "Why do we use Redis in microservices?",
+      "answer": "Redis is widely used in microservices because it provides very fast data access, distributed caching, shared temporary storage, and better application performance.\n\nMain reason: in microservices, many services repeatedly access database data, sessions, tokens, and frequently used objects. Querying the database every time is slow and expensive — Redis stores frequently used data in memory to avoid that cost.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 31,
+      "number": 34,
+      "title": "What is Azure Monitor?",
+      "answer": "Azure Monitor helps monitor the health, performance, availability, and usage of applications and infrastructure in Azure.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 32,
+      "number": 35,
+      "title": "What is Application Insights?",
+      "answer": "Azure Application Insights is an Application Performance Monitoring (APM) service used to monitor the performance, availability, and behavior of applications. It's part of Azure Monitor.\n\nReal-world example: your Spring Boot microservices are deployed on Azure Kubernetes Service and Azure App Service. Application Insights can show which API is slow, which microservice failed, database query duration, and end-to-end request tracing.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 33,
+      "number": 36,
+      "title": "What is CI/CD?",
+      "answer": "CI/CD is an automated pipeline that helps developers integrate code changes frequently and deploy applications quickly and reliably.\n\nWith CI/CD: Code Push -> Automatic Build -> Automatic Testing -> Automatic Deployment\n\n1. Continuous Integration (CI)\nDevelopers frequently merge code into a shared repository. Whenever code is pushed, the build starts automatically, tests run automatically, and code quality checks happen.\nGoal: detect issues early — build failures, test failures, integration problems.\n\n2. Continuous Delivery (CD)\nAfter a successful build/test, the application becomes ready for deployment (deployment may require approval).\n\nReal-world example (Spring Boot): push code to GitHub -> pipeline automatically builds the Spring Boot app, runs unit tests, builds a Docker image, pushes the image to Azure Container Registry, and deploys to Azure Kubernetes Service.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 34,
+      "number": 37,
+      "title": "What is Azure DevOps?",
+      "answer": "Azure DevOps is a cloud-based DevOps platform from Microsoft used to manage the complete software development lifecycle. It provides tools for source code management, CI/CD pipelines, project tracking, testing, and artifact management.\n\nIn short: Azure DevOps helps teams plan, build, test, and deploy applications efficiently.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 35,
+      "number": 38,
+      "title": "Difference between Azure DevOps and Jenkins?",
+      "answer": "Jenkins is an open-source CI/CD automation server focused mainly on build and deployment pipelines.\n\nAzure DevOps is a complete DevOps platform that provides integrated services for source control, CI/CD, testing, project management, and artifact management.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 36,
+      "number": 39,
+      "title": "What is a build pipeline?",
+      "answer": "A build pipeline is an automated process that compiles source code, runs tests, validates code, and creates deployable artifacts.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 37,
+      "number": 40,
+      "title": "What is a release pipeline?",
+      "answer": "A release pipeline is an automated process used to deploy an application to different environments such as Development, Test, Staging, and Production.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 38,
+      "number": 41,
+      "title": "How do you deploy a Spring Boot application to Azure?",
+      "answer": "1. Deploy to Azure App Service (simplest)\nBest for small/medium applications, easy deployment, minimal infrastructure management.\n\nDeployment flow:\nSpring Boot App -> Maven Build -> JAR File -> Azure App Service\n\nSteps:\nStep 1: Build the JAR\nmvn clean package\n\nStep 2: Create the App Service\nCreate an App Service Plan and a Web App.\n\nStep 3: Deploy\nUsing the Azure Portal, Azure CLI, the Maven Plugin, or GitHub Actions.\n\nFull deployment checklist:\n1. Create the Spring Boot application\n2. Build the JAR using Maven\n3. Login to Azure using Azure CLI\n4. Create a Resource Group\n5. Create an App Service Plan\n6. Create the Azure App Service Web App\n7. Deploy the Spring Boot JAR to App Service\n8. Configure environment variables/application settings if needed\n9. Monitor logs and verify deployment\n10. Access the application using the App Service URL",
+      "answerFormat": "text"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.big4.dsatracker.controller.AuthControllerTest
 -------------------------------------------------------------------------------
-Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.986 s -- in com.big4.dsatracker.controller.AuthControllerTest
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.418 s -- in com.big4.dsatracker.controller.AuthControllerTest
