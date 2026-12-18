@@ -1,3 +1,15 @@
-com\big4\dsatracker\controller\TrackerProgressControllerTest.class
+com\big4\dsatracker\question\QuestionControllerTest.class
+com\big4\dsatracker\ai\InterviewChatServiceTest.class
+com\big4\dsatracker\practice\AnswerGraderTest.class
+com\big4\dsatracker\BeanConstructorTest.class
+com\big4\dsatracker\note\NoteControllerTest.class
+com\big4\dsatracker\practice\QuestionGeneratorTest.class
+com\big4\dsatracker\question\QuestionBankServiceTest.class
 com\big4\dsatracker\controller\AuthControllerTest.class
+com\big4\dsatracker\practice\PracticeServiceTest.class
 com\big4\dsatracker\controller\MiscQuestionControllerTest.class
+com\big4\dsatracker\practice\AnswerGraderTest$StubChatModel.class
+com\big4\dsatracker\ai\AiChatControllerTest.class
+com\big4\dsatracker\controller\TrackerProgressControllerTest.class
+com\big4\dsatracker\note\NoteServiceTest.class
+com\big4\dsatracker\practice\PracticeControllerTest.class

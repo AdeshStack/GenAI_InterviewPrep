@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Design & LLD Interview Prep</title>
+<style>
+:root{--bg:#f7fafc;--card:#ffffff;--text:#10233f;--muted:#607089;--line:#dbe8f5;--accent:#4338ca;--amber:#d97706;--shadow:0 10px 30px rgba(67,56,202,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+</style>
+<style>
+.gtabs{position:sticky;top:0;z-index:999;display:flex;gap:2px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e3eaf5;box-shadow:0 1px 3px rgba(15,31,61,.05);padding:7px 12px;overflow-x:auto;white-space:nowrap;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.gtabs a{color:#52627a;text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:8px;flex:0 0 auto}
+.gtabs a:hover{background:#eef3fc;color:#1d4fd1}
+.gtabs a.active{background:#2f6fed;color:#fff;box-shadow:0 4px 12px -4px rgba(47,111,237,.6)}
+</style>
+<style>
+header{position:sticky;top:38px;z-index:10;background:#ffffff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(16,35,63,.04)}
+.wrap{max-width:1250px;margin:auto;padding:18px}
+h1{margin:0;font-size:26px}.sub{color:var(--muted);margin:5px 0 16px;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:linear-gradient(145deg,#fff,#f5f4ff);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:14px;background:#e5e3fb;border-radius:99px;overflow:hidden;margin-top:12px;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4338ca,#7c6bff,#4fd1a5);transition:.45s}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+select,input[type=search],button.clear{border:1px solid #cfe0ef;background:#fff;border-radius:10px;padding:10px 12px;color:var(--text)}
+main{max-width:1250px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#fff,#fbfaff);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative}
+.card.reviewed{border-color:#c9b8ff;background:linear-gradient(180deg,#fff,#f8f6ff)}
+.cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:#4338ca;border:1px solid #ddd6fe}
+.num{font-size:11px;color:#9aa3b5}
+.star-flag{border:0;background:none;font-size:19px;color:#d7dce6;cursor:pointer;padding:0;line-height:1}
+.star-flag.active{color:var(--amber)}
+h3{font-size:15.5px;line-height:1.4;margin:12px 0}
+.toggle-ans{border:1px solid #ddd6fe;background:#f5f3ff;color:#4338ca;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.toggle-ans:hover{background:#ede9fe}
+.answer{margin-top:12px;font-size:13.5px;line-height:1.6;color:#2b3a52}
+.answer p{margin:0 0 10px}
+.answer ul, .answer ol{margin:0 0 10px;padding-left:22px}
+.answer li{margin-bottom:4px}
+.answer b{color:#1a2438}
+.code-block{background:#f5f8fd;color:#1e293b;border:1px solid #e3eaf5;border-radius:10px;padding:14px;overflow-x:auto;font-size:12px;line-height:1.55;font-family:"SF Mono",Consolas,Monaco,monospace;margin:10px 0}
+.code-block code{white-space:pre}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:10px}
+.rating{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:12px;color:var(--muted)}
+.rating button{border:0;background:none;color:#cbd1dd;font-size:18px;padding:0;cursor:pointer}
+.rating button.active{color:var(--amber)}
+.ratingText{margin-left:5px}
+.empty{text-align:center;color:var(--muted);padding:40px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/ai-chat/ai-chat.css">
+<link rel="stylesheet" href="/notes/notes.css">
+</head>
+<body>
+<nav class="gtabs" id="globalTabs">
+<a href="/" data-path="/">Home</a>
+<a href="/dsa" data-path="/dsa">DSA</a>
+<a href="/dbms" data-path="/dbms">DBMS</a>
+<a href="/azure" data-path="/azure">Azure</a>
+<a href="/java" data-path="/java">Java</a>
+<a href="/docker" data-path="/docker">Docker / CI-CD</a>
+<a href="/system-design" data-path="/system-design">System Design</a>
+<a href="/practice" data-path="/practice">Interview Practice</a>
+<a href="/misc" data-path="/misc">Misc</a>
+<a href="/login" id="logoutLink" style="margin-left:auto" onclick="event.preventDefault();fetch('/api/auth/logout',{method:'POST'}).finally(function(){location.href='/login'})">Logout</a>
+<script>(function(){var f=window.fetch;window.fetch=function(){return f.apply(this,arguments).then(function(r){if(r.status===401)location.href="/login";return r})}})();</script>
+</nav>
+<script>
+(function(){
+  var here = window.location.pathname.replace(/\/$/, "") || "/";
+  document.querySelectorAll("#globalTabs a").forEach(function(a){
+    var p = a.getAttribute("data-path");
+    if (p === here || (p !== "/" && here.indexOf(p) === 0)) a.classList.add("active");
+  });
+})();
+</script>
+
+<header><div class="wrap">
+<h1>🏗️ System Design &amp; LLD Interview Prep</h1>
+<div class="sub">43 topics across fundamentals, scalability, databases, caching, messaging, microservices, SOLID/OOP design patterns, and LLD case studies &bull; with diagrams and code &bull; progress saved to your account</div>
+<div class="stats">
+<div class="stat"><b id="total">43</b><span>Total topics</span></div>
+<div class="stat"><b id="reviewedCount">0</b><span>Reviewed</span></div>
+<div class="stat"><b id="importantCount">0</b><span>Marked important</span></div>
+<div class="stat"><b id="percent">0%</b><span>Overall progress</span></div>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div class="controls">
+<select id="category"><option value="">All categories</option><option>Fundamentals</option><option>Scalability & Networking</option><option>Databases & Storage</option><option>Caching</option><option>Messaging & Async</option><option>Microservices & Architecture</option><option>OOP & SOLID</option><option>LLD Case Studies</option></select>
+<select id="status"><option value="">All status</option><option value="reviewed">Reviewed</option><option value="unreviewed">Not reviewed</option><option value="important">Important</option></select>
+<input id="search" type="search" placeholder="Search topic...">
+<button class="clear" id="reset">Reset all progress</button>
+</div>
+</div></header>
+
+<main><div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>No topics match your filters.</div></main>
+
+<script>
+let DATA = [];  // filled by loadQuestions()
+
+// Progress is stored server-side through the same API as every other tracker page.
+const TRACKER = "system-design";
+// Questions are served by the backend from src/main/resources/questions/{tracker}.json
+// (GET /api/questions/{tracker}); see docs/ai/08-question-bank-api.md.
+async function loadQuestions() {
+  const res = await fetch("/api/questions/" + TRACKER);
+  const bank = await res.json();
+  DATA = bank.questions.map(q => ({ id: q.id, cat: q.category, title: q.title, html: q.answer }));
+}
+
+let state = {};
+
+function get(id) { return state[id] || { reviewed:false, important:false, rating:0, open:false }; }
+
+async function loadState() {
+  const res = await fetch("/api/progress/" + TRACKER);
+  const list = await res.json();
+  state = {};
+  list.forEach(p => { state[p.itemId] = { reviewed: p.done === 1, important: p.flagged === 1, rating: p.rating || 0, open: false }; });
+  render();
+}
+
+// Saves one topic's progress. "open" (expanded/collapsed) is UI-only and not saved.
+async function persist(id) {
+  updateStats();
+  if (id === undefined) return;
+  const s = get(id);
+  await fetch("/api/progress/" + TRACKER + "/" + id, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ done: s.reviewed ? 1 : 0, flagged: s.important ? 1 : 0, rating: s.rating || 0 })
+  });
+}
+
+function updateStats() {
+  const total = DATA.length;
+  const reviewed = DATA.filter(d => get(d.id).reviewed).length;
+  const important = DATA.filter(d => get(d.id).important).length;
+  const pct = total ? Math.round(reviewed/total*100) : 0;
+  document.getElementById("reviewedCount").textContent = reviewed;
+  document.getElementById("importantCount").textContent = important;
+  document.getElementById("percent").textContent = pct + "%";
+  document.getElementById("bar").style.width = pct + "%";
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+  const cat = document.getElementById("category").value;
+  const st = document.getElementById("status").value;
+  const q = document.getElementById("search").value.toLowerCase();
+
+  const filtered = DATA.filter(item => {
+    const s = get(item.id);
+    const matchesCat = !cat || item.cat === cat;
+    const matchesSearch = !q || item.title.toLowerCase().includes(q);
+    const matchesStatus = !st ||
+      (st === "reviewed" && s.reviewed) ||
+      (st === "unreviewed" && !s.reviewed) ||
+      (st === "important" && s.important);
+    return matchesCat && matchesSearch && matchesStatus;
+  });
+
+  document.getElementById("empty").hidden = filtered.length !== 0;
+
+  grid.innerHTML = filtered.map(item => {
+    const s = get(item.id);
+    const rating = s.rating || 0;
+    return `
+    <article class="card ${s.reviewed ? "reviewed" : ""}" data-id="${item.id}">
+      <div class="cardtop">
+        <span class="badge">${item.cat}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="num">#${String(item.id).padStart(2,"0")}</span>
+          <button class="star-flag ${s.important ? "active" : ""}" title="Mark important">&#9733;</button>
+        </div>
+      </div>
+      <h3>${item.title}</h3>
+      <label style="font-size:13px;display:flex;align-items:center;gap:6px">
+        <input type="checkbox" class="reviewed" ${s.reviewed ? "checked" : ""}> Reviewed
+      </label>
+      <button class="toggle-ans">${s.open ? "Hide Details &#9650;" : "Show Details &#9660;"}</button>
+      <div class="answer" ${s.open ? "" : "hidden"}>${item.html}</div>
+      <div class="rating">
+        <span>My rating:</span>
+        ${[1,2,3,4,5].map(i => `<button data-rate="${i}" class="${i <= rating ? "active" : ""}">&#9733;</button>`).join("")}
+        <span class="ratingText">${rating ? rating + "/5" : "Not rated"}</span>
+      </div>
+    </article>`;
+  }).join("");
+
+  [...grid.querySelectorAll(".card")].forEach(card => {
+    const id = Number(card.dataset.id);
+
+    card.querySelector(".toggle-ans").addEventListener("click", () => {
+      state[id] = { ...get(id), open: !get(id).open };
+      render();
+    });
+    card.querySelector(".reviewed").addEventListener("change", e => {
+      state[id] = { ...get(id), reviewed: e.target.checked };
+      persist(id);
+      render();
+    });
+    card.querySelector(".star-flag").addEventListener("click", () => {
+      state[id] = { ...get(id), important: !get(id).important };
+      persist(id);
+      render();
+    });
+    card.querySelectorAll("[data-rate]").forEach(b => {
+      b.addEventListener("click", () => {
+        state[id] = { ...get(id), rating: Number(b.dataset.rate) };
+        persist(id);
+        render();
+      });
+    });
+  });
+
+  updateStats();
+}
+
+["category","status","search"].forEach(id => document.getElementById(id).addEventListener("input", render));
+document.getElementById("reset").addEventListener("click", async () => {
+  if (confirm("Reset all reviewed, important and rating data?")) {
+    await fetch("/api/progress/" + TRACKER + "/reset", { method: "POST" });
+    await loadState();
+  }
+});
+
+loadQuestions().then(loadState);   // load topics, then saved progress (loadState renders)
+</script>
+<!-- Interview AI Coach chat window (docs/ai/05-chat-window-frontend.md) -->
+<!-- Personal notes on every question (docs/ai/11-question-notes.md) -->
+<script src="/notes/notes.js" data-tracker="system-design" defer></script>
+<script src="/ai-chat/ai-chat.js" defer></script>
+</body>
+</html>

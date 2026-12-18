@@ -1,0 +1,83 @@
+{
+  "tracker": "dbms",
+  "label": "DBMS",
+  "questions": [
+    {
+      "id": 1,
+      "number": 1,
+      "title": "DDL, DML? Difference between DELETE and TRUNCATE? WHERE vs HAVING",
+      "answer": "DDL (Data Definition Language)\nUsed to define or modify the database structure/schema.\nCommands: CREATE, ALTER, DROP, TRUNCATE, RENAME\n\nDDL query examples:\n-- Create a table\nCREATE TABLE Employee (\n    id INT PRIMARY KEY,\n    name VARCHAR(50),\n    salary INT\n);\n\n-- Add a column\nALTER TABLE Employee ADD COLUMN dept VARCHAR(20);\n\n-- Modify a column's datatype\nALTER TABLE Employee MODIFY COLUMN name VARCHAR(100);\n\n-- Drop a column\nALTER TABLE Employee DROP COLUMN dept;\n\n-- Drop the whole table\nDROP TABLE Employee;\n\n-- Rename a table\nRENAME TABLE Employee TO Staff;\n\n-- Empty a table instantly (see TRUNCATE below)\nTRUNCATE TABLE Employee;\n\nDML (Data Manipulation Language)\nUsed to manipulate data inside tables.\nCommands: INSERT, UPDATE, DELETE\n\nDML query examples:\n-- Insert a row\nINSERT INTO Employee (id, name, salary) VALUES (1, 'Adesh', 45000);\n\n-- Insert multiple rows\nINSERT INTO Employee (id, name, salary) VALUES\n(2, 'Rahul', 52000),\n(3, 'Aman', 48000);\n\n-- Update a row\nUPDATE Employee SET salary = 55000 WHERE id = 1;\n\n-- Delete specific rows (see DELETE below)\nDELETE FROM Employee WHERE id = 1;\n\nDELETE vs TRUNCATE\nDELETE\n1. DML command\n2. Removes selected rows\n3. WHERE clause can be used\n4. Slower — row-by-row deletion\n5. Can rollback\n6. Does not reset identity in most DBs\n\nTRUNCATE\n1. DDL command\n2. Removes all rows\n3. WHERE clause cannot be used\n4. Faster — removes complete data quickly\n5. Usually cannot rollback after commit\n6. Resets identity in most DBs\n\nExample:\nDELETE FROM Employee WHERE id = 1;\nTRUNCATE TABLE Employee;\n\nWHERE vs HAVING\nWHERE filters individual rows before grouping.\nHAVING filters groups — used after GROUP BY, can use aggregate functions, works on grouped data.\n\nExample — WHERE (filters rows first):\nSELECT * FROM Employee WHERE salary > 40000;\n\nExample — HAVING (filters groups after aggregation):\nSELECT department, COUNT(*)\nFROM Employee\nGROUP BY department\nHAVING COUNT(*) > 5;",
+      "answerFormat": "text"
+    },
+    {
+      "id": 2,
+      "number": 2,
+      "title": "Explain INNER JOIN vs LEFT JOIN with examples.",
+      "answer": "INNER JOIN\n1. Returns only matching records from both tables\n2. Non-matching rows are ignored\n3. Common data between tables is returned\n\nSyntax:\nSELECT columns\nFROM table1\nINNER JOIN table2\nON table1.column = table2.column;\n\nExample:\n-- Employee(id, name, dept_id)   Department(dept_id, dept_name)\nSELECT e.name, d.dept_name\nFROM Employee e\nINNER JOIN Department d\nON e.dept_id = d.dept_id;\n-- Returns only employees that have a matching department\n\nLEFT JOIN\n1. Returns all records from the left table\n2. Plus matching records from the right table\n3. Non-matching right table data becomes NULL\n\nSyntax:\nSELECT columns\nFROM table1\nLEFT JOIN table2\nON table1.column = table2.column;\n\nExample:\nSELECT e.name, d.dept_name\nFROM Employee e\nLEFT JOIN Department d\nON e.dept_id = d.dept_id;\n-- Returns every employee; dept_name is NULL if they have no matching department",
+      "answerFormat": "text"
+    },
+    {
+      "id": 3,
+      "number": 3,
+      "title": "ACID properties?",
+      "answer": "ACID properties ensure reliable and safe database transactions.\nA = Atomicity, C = Consistency, I = Isolation, D = Durability\n\n1. ATOMICITY\nDefinition: A transaction should complete fully or not execute at all — either all operations happen or none happen.\nExample: Money transfer — deduct from Account A, add to Account B. If the system fails after the deduction, it should roll back.\nKey point: \"No partial transaction\"\n\nQuery example (atomic transfer):\nBEGIN TRANSACTION;\nUPDATE Account SET balance = balance - 500 WHERE id = 'A';\nUPDATE Account SET balance = balance + 500 WHERE id = 'B';\nCOMMIT;\n-- If anything fails before COMMIT, run ROLLBACK; instead so neither update sticks\n\n2. CONSISTENCY\nDefinition: The database should remain in a valid state before and after a transaction; rules and constraints should not break.\nExample: A bank balance cannot become negative if the rule does not allow it.\nKey point: \"Maintains data correctness\"\n\nQuery example (constraint enforcing consistency):\nALTER TABLE Account ADD CONSTRAINT chk_balance CHECK (balance >= 0);\n\n3. ISOLATION\nDefinition: Multiple transactions should not affect each other while executing simultaneously — they execute independently.\nExample: Two users booking the same seat at the same time should not both get it.\nKey point: \"Prevents transaction interference\"\n\nQuery example (setting isolation level):\nSET TRANSACTION ISOLATION LEVEL SERIALIZABLE;\n\n4. DURABILITY\nDefinition: Once a transaction is committed, the data is permanently saved and is not lost even after a crash or power failure.\nExample: After a successful payment, the transaction details remain saved even if the server crashes.\n\nShort answers:\nAtomicity   -> All or nothing\nConsistency -> Maintains valid data\nIsolation   -> Transactions execute independently\nDurability  -> Committed data is permanent",
+      "answerFormat": "text"
+    },
+    {
+      "id": 4,
+      "number": 4,
+      "title": "Indexing? When to use it? Advantages / Disadvantages",
+      "answer": "Definition: Indexing is a technique used to improve the speed of data retrieval from a table — it works like a book index, so the database directly finds data instead of scanning the whole table.\n\nHow it works:\nWithout index -> database scans the entire table (slow for large data)\nWith index -> database quickly locates records (faster searching)\n\nQuery examples:\n-- Create a simple index\nCREATE INDEX idx_emp_name ON Employee(name);\n\n-- Create a composite (multi-column) index\nCREATE INDEX idx_emp_dept_salary ON Employee(dept, salary);\n\n-- Create a unique index\nCREATE UNIQUE INDEX idx_emp_email ON Employee(email);\n\n-- Query that benefits from the index\nSELECT * FROM Employee\nWHERE name = 'Adesh';\n\n-- Drop an index\nDROP INDEX idx_emp_name;\n\nAdvantages\n1. Faster SELECT queries\n2. Improves search performance\n3. Faster JOIN operations\n4. Faster sorting and filtering\n5. Reduces table scan time\n\nDisadvantages\n1. Uses extra storage space\n2. Slows INSERT operations\n3. Slows UPDATE operations\n4. Slows DELETE operations\n5. Index maintenance overhead\n\nB-Tree Index (most common)\nA balanced tree structure used for fast searching, insertion, deletion, and sorting.\nUsed in: MySQL, PostgreSQL, Oracle, SQL Server.\nSearch time complexity: O(log n)\n\nHash Index\nUses a hash function for fast equality lookups (best for = comparisons, not ranges).",
+      "answerFormat": "text"
+    },
+    {
+      "id": 5,
+      "number": 5,
+      "title": "How do you implement pagination in SQL?",
+      "answer": "Definition: Pagination fetches data in small chunks/pages instead of loading all records at once.\nUsed in: web applications, REST APIs, large tables, infinite scrolling.\n\nWhy it matters:\n1. Improves performance\n2. Reduces memory usage\n3. Faster response time\n4. Better user experience\n\nMySQL / PostgreSQL syntax:\nSELECT *\nFROM Employee\nLIMIT page_size OFFSET skip_rows;\n\nFirst page:\nSELECT * FROM Employee LIMIT 10 OFFSET 0;\n-> Fetch first 10 records\n\nSecond page:\nSELECT * FROM Employee LIMIT 10 OFFSET 10;\n-> Skip first 10 rows, fetch next 10\n\nSQL Server equivalent:\nSELECT * FROM Employee\nORDER BY id\nOFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY;\n\nOracle equivalent (12c+):\nSELECT * FROM Employee\nORDER BY id\nOFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY;",
+      "answerFormat": "text"
+    },
+    {
+      "id": 6,
+      "number": 6,
+      "title": "Views over tables? Why use views? View vs Materialized View? Advantages/Disadvantages",
+      "answer": "Definition: A View is a virtual table created from one or more tables using a SQL query. It does not store actual data — only the query.\n\nWhy use views:\n1. Simplifies complex queries\n2. Provides security\n3. Hides sensitive columns\n4. Reusable query logic\n5. Improves readability\n\nQuery examples:\n-- Create a view\nCREATE VIEW EmployeeView AS\nSELECT id, name, department\nFROM Employee;\n\n-- Use the view like a table\nSELECT * FROM EmployeeView;\n\n-- Update a (simple, single-table) view\nUPDATE EmployeeView SET department = 'IT' WHERE id = 1;\n\n-- Drop a view\nDROP VIEW EmployeeView;\n\n-- Create a materialized view (PostgreSQL / Oracle)\nCREATE MATERIALIZED VIEW EmployeeSummary AS\nSELECT department, COUNT(*) AS total, AVG(salary) AS avg_salary\nFROM Employee\nGROUP BY department;\n\n-- Refresh a materialized view when the underlying data changes\nREFRESH MATERIALIZED VIEW EmployeeSummary;\n\nVIEW\n1. Virtual table\n2. Does not store data\n3. Fetches latest data every time\n4. Slower for heavy queries\n5. Less storage usage\n\nMATERIALIZED VIEW\n1. Physical storage of data\n2. Stores the query result\n3. Data may become stale\n4. Faster query performance\n5. Uses extra storage\n\nNote: a View looks like a normal table when queried, but internally it is just a saved SQL query.\n\nMain uses of a view: show only required columns, hide sensitive data, simplify complex queries, restrict access, reuse query logic.\n\nBonus — correct SQL execution order:\nFROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT/OFFSET",
+      "answerFormat": "text"
+    },
+    {
+      "id": 7,
+      "number": 8,
+      "title": "Self join? Why is it required?",
+      "answer": "Definition: A Self Join is a join where a table is joined with itself. It's used when rows in the same table are related to each other.\n\nWhy it's required:\n1. Find hierarchical relationships\n2. Compare rows within the same table\n3. Employee-manager relationships\n4. Parent-child relationships\n\nEmployee Table\nemp_id | emp_name | manager_id\n1      | Adesh    | NULL\n2      | Rahul    | 1\n3      | Aman     | 1\n4      | Priya    | 2\n\nMeaning: Rahul's manager is Adesh; Priya's manager is Rahul.\n\nSelf join query:\nSELECT\n    e.emp_name AS Employee,\n    m.emp_name AS Manager\nFROM Employee e\nLEFT JOIN Employee m\nON e.manager_id = m.emp_id;\n\nOutput:\nEmployee | Manager\nAdesh    | NULL\nRahul    | Adesh\nAman     | Adesh\nPriya    | Rahul\n\nBonus example — employees who share the same manager:\nSELECT a.emp_name AS Employee1, b.emp_name AS Employee2, a.manager_id\nFROM Employee a\nJOIN Employee b\nON a.manager_id = b.manager_id AND a.emp_id <> b.emp_id;",
+      "answerFormat": "text"
+    },
+    {
+      "id": 8,
+      "number": 9,
+      "title": "Find the employee with the second (or Nth) max salary. Employee[id, name, salary, dept]",
+      "answer": "Second highest salary:\nSELECT name, salary\nFROM Employee\nWHERE salary = (\n    SELECT MAX(salary)\n    FROM Employee\n    WHERE salary < (\n        SELECT MAX(salary)\n        FROM Employee\n    )\n);\n\nSecond highest salary — alternative using LIMIT/OFFSET (MySQL/Postgres):\nSELECT DISTINCT salary\nFROM Employee\nORDER BY salary DESC\nLIMIT 1 OFFSET 1;\n\nNth highest salary — using DENSE_RANK() (best approach):\nSELECT name, salary\nFROM (\n    SELECT name,\n           salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employee\n) e\nWHERE rnk = N;\n\nDENSE_RANK() is a window function used to rank rows, without gaps for ties.\n\nPARTITION BY divides rows into groups within a window function.\nThe key difference: GROUP BY combines rows into one row per group, while PARTITION BY keeps all rows separate and just labels each with its group's ranking.\n\nTop 3 earners per department:\nSELECT id, name, dept, salary\nFROM (\n    SELECT id, name, dept, salary,\n           DENSE_RANK() OVER (\n               PARTITION BY dept\n               ORDER BY salary DESC\n           ) AS rnk\n    FROM Employee\n) e\nWHERE rnk <= 3;",
+      "answerFormat": "text"
+    },
+    {
+      "id": 9,
+      "number": 17,
+      "title": "Partitioning? Different types of partitioning (Range, List, Hash)",
+      "answer": "Definition: Partitioning splits a large table into smaller physical parts called partitions. Logically it behaves like one table, but internally the data is stored across multiple partitions.\n\nBenefits:\n1. Faster query performance\n2. Easy maintenance\n3. Faster backup and recovery\n4. Better scalability\n5. Efficient handling of huge data\n\n1. Range Partitioning — data divided based on ranges of values.\nCREATE TABLE Employee (\n    id INT, name VARCHAR(50), salary INT\n)\nPARTITION BY RANGE (salary) (\n    PARTITION p1 VALUES LESS THAN (50000),\n    PARTITION p2 VALUES LESS THAN (100000),\n    PARTITION p3 VALUES LESS THAN MAXVALUE\n);\nUse cases: date-wise data, salary ranges, transaction tables.\n\n2. List Partitioning — data divided based on specific values.\nCREATE TABLE Employee (\n    id INT, name VARCHAR(50), dept VARCHAR(20)\n)\nPARTITION BY LIST (dept) (\n    PARTITION p_it VALUES IN ('IT'),\n    PARTITION p_hr VALUES IN ('HR'),\n    PARTITION p_sales VALUES IN ('SALES')\n);\n\n3. Hash Partitioning — data distributed using a hash function.\nCREATE TABLE Employee (\n    id INT, name VARCHAR(50)\n)\nPARTITION BY HASH(id)\nPARTITIONS 4;\n\nQuerying a specific partition directly (MySQL):\nSELECT * FROM Employee PARTITION (p1);\n\nPartitioning vs Sharding:\nPartitioning splits a table inside the same database.\nSharding splits data across multiple databases/servers.",
+      "answerFormat": "text"
+    },
+    {
+      "id": 10,
+      "number": 18,
+      "title": "Difference between Horizontal Partitioning and Vertical Partitioning",
+      "answer": "Horizontal Partitioning: rows are divided into multiple partitions. Each partition contains the same columns but different rows.\n\nExample — horizontal split by year:\nCREATE TABLE Orders_2024 (\n    id INT, customer_id INT, order_date DATE, amount DECIMAL\n);\nCREATE TABLE Orders_2025 (\n    id INT, customer_id INT, order_date DATE, amount DECIMAL\n);\n-- Same columns in both, but rows split by year\n\nVertical Partitioning: columns are divided into multiple partitions. Each partition contains fewer columns and is usually linked using the primary key.\n\nExample — vertical split of frequently vs rarely used columns:\nCREATE TABLE Employee_Core (\n    id INT PRIMARY KEY, name VARCHAR(50), dept VARCHAR(20)\n);\nCREATE TABLE Employee_Extra (\n    id INT PRIMARY KEY, resume TEXT, profile_photo BLOB,\n    FOREIGN KEY (id) REFERENCES Employee_Core(id)\n);\n-- Rarely-accessed large columns (resume, photo) split into their own table",
+      "answerFormat": "text"
+    },
+    {
+      "id": 11,
+      "number": 22,
+      "title": "Composite Keys? Primary Keys? Candidate Keys? Surrogate Keys? Can a table exist without a primary key?",
+      "answer": "Primary Key\nA column or combination of columns used to uniquely identify each row in a table.\nProperties: unique, cannot be NULL, only one primary key per table.\n\nExample:\nCREATE TABLE Employee (\n    id INT PRIMARY KEY,\n    name VARCHAR(50)\n);\n\nComposite Key\nA primary key created using multiple columns together.\n\nExample:\nCREATE TABLE Enrollment (\n    student_id INT,\n    course_id INT,\n    enrolled_on DATE,\n    PRIMARY KEY (student_id, course_id)\n);\n\nCandidate Key\nA column or set of columns that can uniquely identify rows.\n\nExample — enforcing a candidate key with UNIQUE:\nCREATE TABLE Employee (\n    id INT PRIMARY KEY,\n    email VARCHAR(100) UNIQUE   -- candidate key, not chosen as PK\n);\n\nSurrogate Key\nAn artificially generated key with no business meaning — usually an auto-increment ID.\nExample:\nCREATE TABLE Employee (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    email VARCHAR(100)\n);\n\nCan a table exist without a primary key?\nYes, it is possible in many relational databases.\n\nExample (no primary key at all):\nCREATE TABLE LogEntry (\n    log_time DATETIME,\n    message VARCHAR(255)\n);\n\nImplications of not having a primary key:\na) Duplicate rows can be inserted\nb) Poor data integrity\nc) Slower updates and deletes\n\nHow to uniquely identify rows without a primary key:\na) Use a candidate key (e.g. email may uniquely identify users)\nb) Use composite columns (e.g. name + phone_number)\nc) Add a surrogate key — best practice (an auto-generated ID column)\n\nALTER TABLE LogEntry ADD COLUMN id INT AUTO_INCREMENT PRIMARY KEY;",
+      "answerFormat": "text"
+    }
+  ]
+}

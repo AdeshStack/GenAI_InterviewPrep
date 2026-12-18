@@ -113,6 +113,8 @@ class AuthControllerTest {
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/progress/dsa"))
                 .andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/questions/java"))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -141,6 +143,46 @@ class AuthControllerTest {
         String token = loginAndGetToken();
         mockMvc.perform(get("/dsa").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void notesApi_requiresLogin_andJavaPageLoadsNotesScript() throws Exception {
+        mockMvc.perform(get("/api/notes/java")).andExpect(status().isUnauthorized());
+
+        String token = loginAndGetToken();
+        mockMvc.perform(get("/java").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(
+                        "<script src=\"/notes/notes.js\" data-tracker=\"java\" defer>")));
+    }
+
+    @Test
+    void practicePage_requiresLogin_andRenders() throws Exception {
+        mockMvc.perform(get("/practice"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+        mockMvc.perform(get("/api/practice/sessions"))
+                .andExpect(status().isUnauthorized());
+
+        String token = loginAndGetToken();
+        mockMvc.perform(get("/practice").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("id=\"viewSetup\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("/api/practice/sessions")));
+    }
+
+    @Test
+    void systemDesignPage_requiresLogin_andRendersWithTabAndChatWindow() throws Exception {
+        mockMvc.perform(get("/system-design"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+
+        String token = loginAndGetToken();
+        mockMvc.perform(get("/system-design").cookie(new jakarta.servlet.http.Cookie("AUTH_TOKEN", token)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-path=\"/system-design\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("const TRACKER = \"system-design\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("/ai-chat/ai-chat.js")));
     }
 
     @Test
